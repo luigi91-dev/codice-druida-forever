@@ -114,6 +114,11 @@ async function run() {
     } catch {}
   }
 
+  if (newlyFound.length === 0) {
+    console.log('Sin parches nuevos de Druida. No se guardan cambios para evitar deploys innecesarios en Netlify.');
+    return;
+  }
+
   const metaAlerts = [];
 
   for (const item of newlyFound.slice(0, 5)) {
