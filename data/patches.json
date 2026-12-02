@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "id": "init-forever-druid-1",
+      "date": "2026-11-26",
+      "title": "Build 1.60.1.71139 · Renovación de talentos de Equilibrio",
+      "link": "https://worldofwarcraft.blizzard.com/es-es/forever",
+      "summary": "Starlight Wrath reduce Cólera y Fuego estelar; Moon and Stars (2 rangos), Dreamstate en fila 6, Eclipse +20% crítico de Cólera y +10% daño en Forma de lechúcico lunar."
+    },
+    {
+      "id": "init-forever-druid-2",
+      "date": "2026-11-10",
+      "title": "Correcciones en vivo: Recuperación y Arreglo rápido",
+      "link": "https://foreverwow.es/talentos-druida.html",
+      "summary": "Arreglo rápido ya no consume el Rejuvenecimiento/Recrecimiento activo y Rapidez de la Naturaleza hace instantáneo Crecimiento salvaje."
+    },
+    {
+      "id": "init-forever-druid-3",
+      "date": "2026-11-04",
+      "title": "¡Lanzamiento oficial de World of Warcraft: Forever!",
+      "link": "https://worldofwarcraft.blizzard.com/es-es/forever",
+      "summary": "Disponible con los célicos (Isla de Zephras), Clarofluvial, Monte Hyjal y el rediseño completo de clases y especializaciones."
+    }
+  ]
+}

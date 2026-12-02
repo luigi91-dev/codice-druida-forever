@@ -1,0 +1,2796 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Códice del Druida v4.0 · WoW: Forever (1–60)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    const whTooltips = { colorLinks: true, iconizeLinks: true, renameLinks: false };
+  </script>
+  <script src="https://wow.zamimg.com/js/tooltips.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --accent: #60a5fa;
+      --accent-2: #facc15;
+      --accent-glow: rgba(96, 165, 250, 0.30);
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --bg-deep: #060b0f;
+      --bg-card: rgba(16, 27, 35, 0.80);
+      --border-base: rgba(148, 163, 184, 0.16);
+    }
+    body[data-spec="equilibrio"] {
+      --accent: #60a5fa;
+      --accent-2: #facc15;
+      --accent-glow: rgba(96, 165, 250, 0.34);
+      --accent-soft: rgba(96, 165, 250, 0.14);
+    }
+    body[data-spec="gato"] {
+      --accent: #ff7d0a;
+      --accent-2: #fbbf24;
+      --accent-glow: rgba(255, 125, 10, 0.36);
+      --accent-soft: rgba(255, 125, 10, 0.14);
+    }
+    body[data-spec="oso"] {
+      --accent: #ef4444;
+      --accent-2: #f59e0b;
+      --accent-glow: rgba(239, 68, 68, 0.36);
+      --accent-soft: rgba(239, 68, 68, 0.14);
+    }
+    body[data-spec="restauracion"] {
+      --accent: #10b981;
+      --accent-2: #6ee7b7;
+      --accent-glow: rgba(16, 185, 129, 0.36);
+      --accent-soft: rgba(16, 185, 129, 0.14);
+    }
+    body {
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--accent-soft), transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(16, 185, 129, 0.09), transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(15, 23, 42, 0.92), #04080b 70%);
+      background-attachment: fixed;
+      color: #e6eef2;
+    }
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-base);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card:hover {
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      box-shadow: 0 8px 28px -8px var(--accent-glow);
+    }
+    .accent-text { color: var(--accent); }
+    .accent-2-text { color: var(--accent-2); }
+    .accent-bg { background-color: var(--accent); }
+    .accent-soft-bg { background-color: var(--accent-soft); }
+    .accent-border { border-color: var(--accent); }
+    .nav-item.active-nav {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-left: 3px solid var(--accent);
+      font-weight: 700;
+    }
+    .hero-banner {
+      background: linear-gradient(125deg, rgba(6, 11, 15, 0.94) 0%, var(--accent-soft) 55%, rgba(6, 11, 15, 0.97) 100%);
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+      box-shadow: 0 12px 42px -12px var(--accent-glow);
+    }
+    .talent-grid-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(7, 64px);
+      gap: 6px;
+      align-items: center;
+      justify-items: center;
+    }
+    .talent-arrows {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .talent-node {
+      position: relative;
+      z-index: 2;
+      width: 46px;
+      height: 46px;
+      border-radius: 9px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+    }
+    .talent-node:hover {
+      transform: scale(1.13);
+      z-index: 25;
+      opacity: 1 !important;
+      filter: none !important;
+    }
+    .talent-node.state-maxed {
+      border: 2px solid #facc15;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.42);
+    }
+    .talent-node.state-progress {
+      border: 2px solid #fb923c;
+      box-shadow: 0 0 12px rgba(251, 146, 60, 0.35);
+    }
+    .talent-node.state-available {
+      border: 2px solid #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.28);
+    }
+    .talent-node.state-locked {
+      opacity: 0.32;
+      filter: grayscale(92%);
+      border: 2px solid #334155;
+    }
+    .talent-rank {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 0 5px;
+      border-radius: 5px;
+      background: #060b0f;
+      border: 1px solid currentColor;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    a[href*="wowhead.com"] { font-weight: 600; text-decoration: none; }
+    a[href*="wowhead.com"]:hover { text-decoration: underline; }
+    .checked-row { opacity: 0.45; text-decoration: line-through; }
+    .map-pin {
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .map-pin:hover, .map-pin.active-pin {
+      transform: scale(1.28);
+      filter: drop-shadow(0 0 8px var(--accent));
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.9); opacity: 0.85; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    .pin-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2.2s infinite ease-out;
+    }
+    @keyframes routeFlow {
+      to { stroke-dashoffset: -18; }
+    }
+    .map-route-line {
+      animation: routeFlow 1.8s linear infinite;
+    }
+    body.compact-mode #particleCanvas,
+    body.compact-mode .compact-hide {
+      display: none !important;
+    }
+    body.compact-mode #content {
+      padding-top: 0.75rem;
+      padding-bottom: 1.5rem;
+    }
+    body.compact-mode #content > div {
+      margin-top: 1.25rem !important;
+    }
+    body.compact-mode .glass-card {
+      padding: 0.85rem !important;
+    }
+    body.compact-mode table th,
+    body.compact-mode table td {
+      padding-top: 0.45rem !important;
+      padding-bottom: 0.45rem !important;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #060b0f; }
+    ::-webkit-scrollbar-thumb { background: #233340; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+  </style>
+</head>
+<body data-spec="equilibrio" class="font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 overflow-x-hidden">
+  <canvas id="particleCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-70"></canvas>
+  <div id="sidebarBackdrop" class="fixed inset-0 bg-black/70 z-30 hidden lg:hidden"></div>
+  <div class="relative z-10 flex min-h-screen">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-[#091117]/95 backdrop-blur-xl border-r border-slate-700/30 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="flex items-center justify-between gap-2 p-4 border-b border-slate-700/30">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl accent-soft-bg border accent-border flex items-center justify-center text-xl shadow-lg">🌙</div>
+          <div>
+            <h1 class="font-display text-sm font-bold accent-text tracking-wide">CÓDICE DRUIDA</h1>
+            <p class="text-[11px] text-slate-400">WoW: Forever · v4.0</p>
+          </div>
+        </div>
+        <button id="closeSidebar" class="lg:hidden p-1.5 rounded-lg border border-slate-700 text-slate-400 hover:text-white" aria-label="Cerrar menú">✕</button>
+      </div>
+      <nav id="navLinks" class="flex-1 overflow-y-auto p-3 space-y-1 text-xs sm:text-sm">
+        <a href="#parches" class="nav-item block px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 font-medium transition">1. Actualizaciones Blizzard</a>
+        <a href="#leveo" class="nav-item block px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 font-medium transition">2. Guía de Leveo (1–60)</a>
+        <a href="#talentos" class="nav-item block px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 font-medium transition">3. Árboles de Talentos (51/51)</a>
+        <a href="#profesiones" class="nav-item block px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 font-medium transition">4. Profesiones</a>
+        <a href="#macros" class="nav-item block px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 font-medium transition">5. Biblioteca de Macros</a>
+        <a href="#rotacion" class="nav-item block px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 font-medium transition">6. Rotación y Prioridades</a>
+        <a href="#armas" class="nav-item block px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 font-medium transition">7. Armas cada 10 Niveles</a>
+        <a href="#prebis" class="nav-item block px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 font-medium transition">8. Pre-BiS (16 Ranuras)</a>
+        <a href="#tier05" class="nav-item block px-3 py-2 rounded-lg text-amber-300/90 hover:text-amber-200 hover:bg-amber-500/10 font-semibold transition">8b. Cadena Tier 0.5 (Corazón Feral)</a>
+        <a href="#consumibles" class="nav-item block px-3 py-2 rounded-lg text-emerald-300/90 hover:text-emerald-200 hover:bg-emerald-500/10 font-semibold transition">8c. Encantamientos, Consumibles y Caps</a>
+        <a href="#raids" class="nav-item block px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 font-medium transition">9. Bandas, Accesos y Mapa</a>
+        <a href="#hoja60" class="nav-item block px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 font-medium transition">10. Hoja de Ruta Nv. 60</a>
+      </nav>
+      <div class="p-3 border-t border-slate-700/30 space-y-2">
+        <div class="grid grid-cols-2 gap-2">
+          <button id="exportProgress" class="px-2.5 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-xs font-medium text-slate-200 hover:border-amber-400 transition">Exportar</button>
+          <label class="px-2.5 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-xs font-medium text-slate-200 hover:border-amber-400 transition text-center cursor-pointer">
+            Importar
+            <input type="file" id="importProgress" accept=".json" class="hidden" />
+          </label>
+        </div>
+        <button id="openResetBtn" class="w-full px-2.5 py-1.5 rounded-lg bg-red-950/40 border border-red-500/30 text-[11px] font-semibold text-red-300 hover:bg-red-900/40 hover:border-red-400 transition">
+          ↺ Reiniciar progreso guardado
+        </button>
+        <div class="text-[11px] text-center text-slate-400">
+          Base de datos: <span class="text-amber-400 font-semibold">Wowhead ES</span>
+        </div>
+      </div>
+    </aside>
+    <div class="flex-1 lg:ml-64 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-[#060b0f]/92 backdrop-blur-xl border-b border-slate-700/30 px-4 py-3">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 flex-1 min-w-[200px]">
+            <button id="openSidebar" class="lg:hidden p-2 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200" aria-label="Abrir menú">☰</button>
+            <div class="relative w-full max-w-sm">
+              <input
+                type="search"
+                id="globalSearch"
+                placeholder="Buscar hechizo, talento, arma, zona, misión..."
+                class="w-full pl-3.5 pr-16 py-2 rounded-lg bg-slate-900/90 border border-slate-700/70 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[var(--accent)] transition"
+              />
+              <span id="searchCountBadge" class="hidden absolute right-8 top-1/2 -translate-y-1/2 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-amber-300"></span>
+              <button id="clearSearchBtn" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs px-1.5 py-0.5 rounded" aria-label="Limpiar búsqueda">✕</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex flex-wrap rounded-xl bg-slate-900/90 border border-slate-700/60 p-1 gap-0.5" role="group" aria-label="Especialización">
+              <button class="spec-btn px-3 py-1.5 rounded-lg text-xs font-bold transition" data-spec="equilibrio">🌙 Equilibrio</button>
+              <button class="spec-btn px-3 py-1.5 rounded-lg text-xs font-bold transition" data-spec="gato">🐆 Feral Gato</button>
+              <button class="spec-btn px-3 py-1.5 rounded-lg text-xs font-bold transition" data-spec="oso">🐻 Feral Oso</button>
+              <button class="spec-btn px-3 py-1.5 rounded-lg text-xs font-bold transition" data-spec="restauracion">🌿 Recuperación</button>
+            </div>
+            <select id="factionFilter" aria-label="Filtrar por facción" class="px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700/60 text-xs font-semibold text-slate-200 focus:outline-none focus:border-[var(--accent)]">
+              <option value="todas">Ambas facciones</option>
+              <option value="alianza">Alianza</option>
+              <option value="horda">Horda</option>
+            </select>
+            <button id="compactToggleBtn" type="button" title="Alternar vista compacta para segunda pantalla" class="px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700/60 text-xs font-semibold text-slate-300 hover:text-white hover:border-[var(--accent)] transition">
+              📺 Compacto
+            </button>
+          </div>
+        </div>
+      </header>
+      <div class="px-4 sm:px-6 pt-5 max-w-6xl w-full mx-auto space-y-4">
+        <div id="heroBanner" class="hero-banner compact-hide rounded-2xl p-5 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-4"></div>
+        <div class="glass-card compact-hide rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-semibold text-slate-300 uppercase tracking-wider">Fuentes:</span>
+            <span id="autoUpdateBadge" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">● Datos locales · v4.0</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="https://worldofwarcraft.blizzard.com/es-es/forever" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-blue-500/20 border border-blue-400/50 text-blue-200 font-bold hover:bg-blue-500/30 transition">Oficial · Blizzard WoW: Forever ↗</a>
+            <a href="https://www.wowhead.com/classic/es" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/35 text-amber-300 font-semibold hover:bg-amber-500/25 transition">Wowhead Classic (ES) ↗</a>
+            <a href="https://wowforever.es/guias/clases/druida/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-semibold hover:bg-emerald-500/25 transition">WoWForever.es ↗</a>
+            <a href="https://foreverwow.es/talentos.html?c=druid&t=--&l=60" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-sky-500/15 border border-sky-500/35 text-sky-300 font-semibold hover:bg-sky-500/25 transition">Calculadora ForeverWoW.es ↗</a>
+          </div>
+        </div>
+      </div>
+      <main id="content" class="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto space-y-12"></main>
+    </div>
+  </div>
+  <div id="talentTooltip" class="fixed z-50 hidden max-w-xs w-80 bg-[#080f15]/96 border border-amber-400/60 rounded-xl p-4 shadow-2xl pointer-events-none backdrop-blur-md">
+    <div class="flex items-start justify-between gap-2 mb-1">
+      <h4 id="ttName" class="font-display text-sm font-bold text-amber-300 leading-snug"></h4>
+      <span id="ttRank" class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 shrink-0"></span>
+    </div>
+    <p id="ttReq" class="text-[11px] text-slate-400 mb-2"></p>
+    <p id="ttDesc" class="text-xs text-slate-200 leading-relaxed mb-2.5"></p>
+    <div id="ttWhy" class="text-[11px] text-amber-200/95 bg-amber-500/10 border border-amber-500/25 rounded-lg p-2"></div>
+  </div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-5 border border-slate-700 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-base font-bold text-amber-300">Reiniciar datos guardados</h3>
+        <button id="closeResetModal" class="text-slate-400 hover:text-white text-sm px-2 py-1 rounded">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Elige qué deseas restablecer en este navegador. Puedes hacer una copia con <strong>Exportar</strong> antes si quieres conservar tu progreso actual.
+      </p>
+      <div class="space-y-2">
+        <button id="resetChecksOnly" class="w-full px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs font-bold hover:bg-amber-500/25 transition text-left">
+          ✓ Limpiar solo checkboxes (Pre-BiS, Tier 0.5, Bandas y Hoja 60)
+        </button>
+        <button id="resetBuildsOnly" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/40 text-sky-200 text-xs font-bold hover:bg-sky-500/25 transition text-left">
+          🌙 Restaurar todas las builds de talentos a las recomendadas
+        </button>
+        <button id="resetEverything" class="w-full px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-xs font-bold hover:bg-red-500/25 transition text-left">
+          ↺ Restablecer todo (Checkboxes + Builds personalizadas)
+        </button>
+      </div>
+      <div class="flex justify-end pt-1">
+        <button id="cancelResetModal" class="px-3.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white transition">Cancelar</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const STATE = {
+      spec: localStorage.getItem('druid_v3_spec') || 'equilibrio',
+      faction: localStorage.getItem('druid_v3_faction') || 'todas',
+      compactMode: localStorage.getItem('druid_v3_compact') === 'true',
+      search: '',
+      macroTab: 'general',
+      rotTab: 'leveling',
+      activeT05Pin: 'capital',
+      activeRaidPin: 'hyjal',
+      talentTouchMode: 'add',
+      inspectedTalent: null,
+      customBuilds: (() => {
+        try {
+          return JSON.parse(localStorage.getItem('druid_v3_builds') || '{}');
+        } catch {
+          return {};
+        }
+      })(),
+      progress: (() => {
+        try {
+          return JSON.parse(localStorage.getItem('druid_v3_progress') || '{}');
+        } catch {
+          return {};
+        }
+      })()
+    };
+
+    function toggleCheck(id, sectionKey) {
+      STATE.progress[id] = !STATE.progress[id];
+      localStorage.setItem('druid_v3_progress', JSON.stringify(STATE.progress));
+      if (sectionKey) {
+        refreshSection(sectionKey);
+      } else {
+        renderAll();
+      }
+    }
+
+    function setMacroTab(tab) {
+      STATE.macroTab = tab;
+      refreshSection('macros');
+    }
+
+    function setRotTab(tab) {
+      STATE.rotTab = tab;
+      refreshSection('rotacion');
+    }
+
+    function setT05Pin(pinId) {
+      STATE.activeT05Pin = pinId;
+      refreshSection('tier05');
+    }
+
+    function setRaidPin(pinId) {
+      STATE.activeRaidPin = pinId;
+      refreshSection('raids');
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch {
+        showToast('No se pudo copiar al portapapeles');
+      }
+    }
+
+    function copyMacro(encoded) {
+      copyTextToClipboard(decodeURIComponent(encoded), 'Macro copiada al portapapeles');
+    }
+
+    const SPEC_META = {
+      equilibrio: {
+        name: 'Equilibrio',
+        icon: '🌙',
+        title: 'Senda del Lechúcico Lunar',
+        subtitle: 'Daño Arcano y de Naturaleza con Eclipse, Estado de ensueño, +10% daño en Forma de lechúcico y aura de +3% crítico.',
+        stats: 'Golpe con hechizos > Poder con hechizos > Crítico > Intelecto',
+        particleColor: '96, 165, 250'
+      },
+      gato: {
+        name: 'Feral Gato',
+        icon: '🐆',
+        title: 'Depredador de la Espesura',
+        subtitle: 'DPS cuerpo a cuerpo fluido sin powershifting gracias a Poder cambiante, Disciplina depredadora y escalado de armas de asta.',
+        stats: 'Golpe (9%) > Crítico > Fuerza / Agilidad > Poder de ataque',
+        particleColor: '255, 125, 10'
+      },
+      oso: {
+        name: 'Feral Oso',
+        icon: '🐻',
+        title: 'Guardián de Corteza Férrea',
+        subtitle: 'Tanque de altísima mitigación y amenaza explosiva con Mordisco primigenio, 5 cargas de Lacerar y Reacción natural.',
+        stats: 'Aguante / Armadura > Defensa / Esquivar > Golpe > Fuerza',
+        particleColor: '239, 68, 68'
+      },
+      restauracion: {
+        name: 'Recuperación',
+        icon: '🌿',
+        title: 'Tejedor de Vida de Nordrassil',
+        subtitle: 'Sanación inteligente en banda con Crecimiento salvaje, Florecer y Arreglo rápido sin consumir tus HoTs activos.',
+        stats: 'Poder de sanación > MP5 / Espíritu > Intelecto > Crítico',
+        particleColor: '16, 185, 129'
+      }
+    };
+
+    const whItem = (id, name) => `<a href="https://www.wowhead.com/classic/es/item=${id}" target="_blank" rel="noopener">${name}</a>`;
+    const whQuest = (id, name) => `<a href="https://www.wowhead.com/classic/es/quest=${id}" target="_blank" rel="noopener">${name}</a>`;
+    const whSpell = (id, name) => `<a href="https://www.wowhead.com/classic/es/spell=${id}" target="_blank" rel="noopener">${name}</a>`;
+    const whIcon = (name) => `https://wow.zamimg.com/images/wow/icons/medium/${name}.jpg`;
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'pointer-events-none');
+      t.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'pointer-events-none');
+        t.classList.remove('opacity-100');
+      }, 2400);
+    }
+
+    function matchSearch(item) {
+      if (!STATE.search) return true;
+      const text = typeof item === 'string' ? item : JSON.stringify(item);
+      return text.toLowerCase().includes(STATE.search);
+    }
+
+    function matchFaction(f) {
+      if (!f || f === 'neutral' || STATE.faction === 'todas') return true;
+      return f === STATE.faction;
+    }
+
+    function factionBadge(f = 'neutral') {
+      const styles = {
+        alianza: 'bg-blue-500/20 text-blue-300 border-blue-500/40',
+        horda: 'bg-red-500/20 text-red-300 border-red-500/40',
+        neutral: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+      };
+      const labels = { alianza: 'Alianza', horda: 'Horda', neutral: 'Ambas' };
+      return `<span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${styles[f] || styles.neutral}">${labels[f] || f}</span>`;
+    }
+
+    const TALENT_TREES_SCHEMA = {
+      balance: {
+        title: 'EQUILIBRIO',
+        icon: '🌙',
+        talents: [
+          { id: 'e_starlight', r: 0, c: 1, max: 5, name: 'Starlight Wrath', icon: 'spell_nature_abolishmagic', desc: 'Reduce hasta 0,5 s el tiempo de lanzamiento de Cólera y Fuego estelar y hasta un 50% el coste de maná de Cólera.' },
+          { id: 'e_genesis', r: 0, c: 2, max: 5, name: 'Génesis', icon: 'spell_arcane_arcane03', desc: 'Aumenta un 2/4/6/8/10% el daño y la sanación periódicos de tus hechizos y facultades.' },
+          { id: 'e_moonglow', r: 1, c: 0, max: 3, name: 'Brillo lunar', icon: 'spell_nature_sentinal', desc: 'Reduce un 8/17/25% el coste de maná de tus hechizos de daño.' },
+          { id: 'e_moonstars', r: 1, c: 1, max: 2, name: 'Moon and Stars', icon: 'spell_nature_starfall', desc: 'Aumenta un 5/10% el daño y crítico de Fuego lunar y da a Fuego estelar un 50/100% de probabilidad de no perder tiempo de lanzamiento al recibir daño.' },
+          { id: 'e_majesty', r: 1, c: 2, max: 2, name: 'Majestuosidad de la naturaleza', icon: 'inv_staff_01', desc: 'Aumenta la probabilidad de golpe crítico con hechizos y ataques cuerpo a cuerpo un 2/4%.' },
+          { id: 'e_reach', r: 1, c: 3, max: 2, name: 'Alcance de la naturaleza', icon: 'spell_nature_naturetouchgrow', desc: 'Aumenta un 10/20% el alcance de tus hechizos ofensivos de Equilibrio y mejora un 2/4% tu probabilidad de golpear.' },
+          { id: 'e_roots', r: 2, c: 0, max: 3, name: 'Raíces enredadoras mejoradas', icon: 'spell_nature_stranglevines', desc: 'Aumenta un 25/50/75% el daño de Raíces enredadoras y sus víctimas soportan hasta un 75% más de daño sin romperse el efecto.' },
+          { id: 'e_splendor', r: 2, c: 2, max: 1, req: 'e_majesty', name: 'Esplendor de la naturaleza', icon: 'inv_misc_herb_07', desc: 'Aumenta la duración de tu Fuego lunar y Rejuvenecimiento 3 s, tu Recrecimiento 6 s y tu Enjambre de insectos 2 s.' },
+          { id: 'e_swarm', r: 3, c: 0, max: 1, name: 'Enjambre de insectos', icon: 'spell_nature_insectswarm', desc: 'Rodea al enemigo con un enjambre que reduce un 2% su probabilidad de golpear e inflige daño de Naturaleza durante 12 s.' },
+          { id: 'e_vengeance', r: 3, c: 1, max: 5, req: 'e_moonstars', name: 'Venganza', icon: 'spell_nature_purge', desc: 'Aumenta un 20/40/60/80/100% el bonus de daño de golpe crítico de tus hechizos de Naturaleza y Arcanos.' },
+          { id: 'e_starfire', r: 3, c: 2, max: 2, name: 'Fuego estelar mejorado', icon: 'spell_arcane_starfire', desc: 'Fuego estelar tiene un 8/15% de probabilidad de aturdir a su objetivo durante 3 s.' },
+          { id: 'e_overgrowth', r: 4, c: 0, max: 2, name: 'Sobrecrecimiento', icon: 'ability_druid_naturalperfection', desc: 'Aumenta en 1/2 el número máximo de objetivos a los que puede afectar Raíces enredadoras.' },
+          { id: 'e_grace', r: 4, c: 1, max: 1, name: 'Gracia de la naturaleza', icon: 'spell_nature_naturesblessing', desc: 'Tus golpes críticos con hechizos no periódicos aumentan tu velocidad de lanzamiento y reducen el GCD un 10% durante 3 s.' },
+          { id: 'e_eclipse', r: 4, c: 2, max: 3, name: 'Eclipse', icon: 'ability_druid_eclipse', desc: 'Aumenta un 7/13/20% el crítico de Cólera. Cólera reduce 0,17/0,33/0,50 s el lanzamiento de tus siguientes 2 Fuego estelar (hasta 4 cargas, 15 s).' },
+          { id: 'e_dreamstate', r: 5, c: 1, max: 5, name: 'Dreamstate', icon: 'ability_druid_dreamstate', desc: 'Cuando lanzas Estimular sobre otro objetivo, recibes un 20/40/60/80/100% de su beneficio también para ti.' },
+          { id: 'e_moonkin', r: 6, c: 1, max: 1, name: 'Forma de lechúcico lunar', icon: 'spell_nature_forceofnature', desc: '+10% daño Arcano y de Naturaleza, +100% probabilidad de activar Augurio de claridad, +360% armadura y +3% crítico para el grupo (45 m).' }
+        ]
+      },
+      feral: {
+        title: 'COMBATE FERAL',
+        icon: '🐾',
+        talents: [
+          { id: 'f_ferocity', r: 0, c: 1, max: 5, name: 'Ferocidad', icon: 'ability_hunter_pet_hyena', desc: 'Reduce en 1/2/3/4/5 p. el coste de ira o energía de Magullar, Mordisco primigenio, Flagelo, Zarpa y Arañazo.' },
+          { id: 'f_furor', r: 0, c: 2, max: 5, name: 'Furor', icon: 'spell_holy_blessingofstamina', desc: 'Hasta 100% de probabilidad de ganar 10 p. de ira en Oso, y al pasar a Forma felina recuperas tu energía acumulada + 10/s fuera de Oso (máx. 100).' },
+          { id: 'f_swift', r: 1, c: 0, max: 2, name: 'Presteza feral', icon: 'spell_nature_spiritwolf', desc: 'Aumenta un 15/30% tu velocidad de movimiento y un 2/4% tu probabilidad de esquivar mientras estás en forma felina.' },
+          { id: 'f_instinct', r: 1, c: 1, max: 3, name: 'Instinto feral', icon: 'ability_ambush', desc: 'Aumenta un 10/20/30% el daño de Flagelo y reduce la probabilidad de ser detectado al acechar como si tuvieras hasta 3 niveles más.' },
+          { id: 'f_brutal', r: 1, c: 2, max: 2, name: 'Impacto brutal', icon: 'ability_druid_bash', desc: 'Aumenta 0,5/1 s el aturdimiento de Azote y Abalanzarse, y reduce 15/30 s la reutilización de Azote.' },
+          { id: 'f_thick', r: 1, c: 3, max: 3, name: 'Pellejo grueso', icon: 'inv_misc_pelt_bear_03', desc: 'Otorga armadura base adicional por nivel y por habilidad de defensa en formas de oso, oso temible, felina y lechúcico lunar.' },
+          { id: 'f_shred', r: 2, c: 0, max: 3, name: 'Ataques trituradores', icon: 'spell_shadow_vampiricaura', desc: 'Reduce 6/12/18 p. el coste de energía de Triturar y 1/2/3 p. el coste de ira de Lacerar.' },
+          { id: 'f_savage', r: 2, c: 1, max: 2, name: 'Furia salvaje', icon: 'ability_druid_ravage', desc: 'Aumenta un 5/10% el daño infligido por Zarpa, Arañazo, Triturar, Magullar y Flagelo.' },
+          { id: 'f_charge', r: 2, c: 2, max: 1, name: 'Carga feral', icon: 'ability_hunter_pet_bear', desc: 'Oso: carga, inmoviliza e interrumpe 4 s. Felino: saltas y te colocas instantáneamente detrás del enemigo (8-25 m, 30 s CD).' },
+          { id: 'f_claws', r: 2, c: 3, max: 2, name: 'Garras afiladas', icon: 'inv_misc_monsterclaw_04', desc: 'Aumenta un 3/6% tu probabilidad de golpe crítico en forma de oso, oso temible o forma felina.' },
+          { id: 'f_pred', r: 3, c: 0, max: 3, name: 'Golpes depredadores', icon: 'ability_hunter_pet_cat', desc: 'Aumenta tu poder de ataque cuerpo a cuerpo en forma felina, de oso y oso temible en un 50/100/150% de tu nivel.' },
+          { id: 'f_lacerate', r: 3, c: 1, max: 1, req: 'f_savage', name: 'Lacerar', icon: 'ability_druid_lacerate', desc: 'Provoca una hemorragia de 15 s más un 10% de daño de arma por acumulación (hasta 5 cargas). Genera mucha amenaza.' },
+          { id: 'f_disc', r: 3, c: 2, max: 1, name: 'Disciplina depredadora', icon: 'ability_druid_ferociousbite', desc: 'Mordedura feroz ya no consume tu energía sobrante, pero sigue infligiendo daño adicional según la energía sobrante.' },
+          { id: 'f_frenzy', r: 3, c: 3, max: 2, req: 'f_claws', name: 'Frenesí sangriento', icon: 'ability_ghoulfrenzy', desc: '50/100% de probabilidad de ganar 5 de ira al hacer crítico en Oso o 1 punto de combo extra en críticos de Forma felina.' },
+          { id: 'f_lotp', r: 4, c: 1, max: 1, name: 'Líder de la manada', icon: 'spell_nature_unyeildingstamina', desc: 'En forma felina, de oso o oso temible aumenta un 3% el golpe crítico de todo tu grupo o banda en un radio de 45 m.' },
+          { id: 'f_natinst', r: 4, c: 3, max: 2, name: 'Instinto natural', icon: 'ability_druid_predatoryinstincts', desc: 'Aumenta un 10/20% el bonus de daño crítico cuerpo a cuerpo y aumenta tu sanación con hechizos un 12/25% de tu intelecto.' },
+          { id: 'f_rend', r: 5, c: 0, max: 5, req: 'f_pred', name: 'Desgarrar y rasgar', icon: 'ability_druid_primalagression', desc: 'Aumenta un 3/6/9/12/15% el daño de tus facultades cuerpo a cuerpo contra objetivos que sangran.' },
+          { id: 'f_reaction', r: 5, c: 3, max: 5, name: 'Reacción natural', icon: 'ability_bullrush', desc: 'Aumenta un 1/2/3/4/5% tu probabilidad de esquivar y te da un 20/40/60/80/100% de probabilidad de ganar 5 de ira al esquivar.' },
+          { id: 'f_primal', r: 6, c: 1, max: 1, req: 'f_lotp', name: 'Mordisco primigenio', icon: 'ability_druid_mangle2', desc: 'Muerde al objetivo infligiendo un 100% del daño normal más 42 p. y generando una gran cantidad de amenaza (Oso).' },
+          { id: 'f_shifting', r: 6, c: 2, max: 1, req: 'f_disc', name: 'Poder cambiante', icon: 'ability_druid_tigersroar', desc: 'Convierte al instante un 55% de tu maná base en 40 p. de energía en Forma felina (reducido por Metamorfosis natural).' }
+        ]
+      },
+      resto: {
+        title: 'RECUPERACIÓN',
+        icon: '🌿',
+        talents: [
+          { id: 'r_focus', r: 0, c: 1, max: 5, name: 'Enfoque de la naturaleza', icon: 'spell_nature_healingwavegreater', desc: 'Da a tus hechizos Arcanos y de Naturaleza un 14/28/42/56/70% de probabilidad de no perder tiempo de lanzamiento al recibir daño.' },
+          { id: 'r_hotw', r: 0, c: 2, max: 5, name: 'Corazón de lo Salvaje', icon: 'spell_holy_blessingofagility', desc: 'Aumenta hasta un 10% tu intelecto, un 20% tu aguante en forma de oso/oso temible y un 10% tu fuerza en forma felina.' },
+          { id: 'r_naturalist', r: 1, c: 0, max: 5, name: 'Naturalista', icon: 'spell_nature_healingtouch', desc: 'Reduce 0,1/0,2/0,3/0,4/0,5 s el lanzamiento de Toque de sanación y Crecimiento salvaje, y aumenta un 2/4/6/8/10% todo el daño que infliges.' },
+          { id: 'r_reflection', r: 1, c: 1, max: 3, name: 'Refracción', icon: 'spell_frost_windwalkon', desc: 'Permite que un 17/33/50% de tu regeneración de maná continúe mientras lanzas hechizos.' },
+          { id: 'r_shapeshift', r: 1, c: 2, max: 3, name: 'Metamorfosis natural', icon: 'spell_nature_wispsplode', desc: 'Reduce el coste de maná de todos tus cambios de forma (y de Poder cambiante) un 10/20/30%.' },
+          { id: 'r_subtlety', r: 2, c: 1, max: 3, name: 'Sutileza', icon: 'ability_eyeoftheowl', desc: 'Reduce un 10/20/30% la amenaza generada por tus hechizos de Naturaleza y Arcanos.' },
+          { id: 'r_gift', r: 2, c: 2, max: 5, name: 'Regalo de la Naturaleza', icon: 'spell_nature_protectionformnature', desc: 'Aumenta un 2/4/6/8/10% el efecto de todos tus hechizos de sanación.' },
+          { id: 'r_bloom', r: 2, c: 3, max: 1, name: 'Florecer', icon: 'ability_druid_flourish', desc: 'Cuando Rejuvenecimiento o Recrecimiento expiran por duración, el objetivo sana instantáneamente un 100% de tu espíritu (50% si se disipan).' },
+          { id: 'r_tranquil', r: 3, c: 1, max: 5, name: 'Espíritu sosegado', icon: 'spell_holy_elunesgrace', desc: 'Reduce el coste de maná de tus hechizos Toque de sanación y Tranquilidad un 2/4/6/8/10%.' },
+          { id: 'r_rejuv', r: 3, c: 2, max: 3, name: 'Rejuvenecimiento mejorado', icon: 'spell_nature_rejuvenation', desc: 'Aumenta un 5/10/15% la sanación de tu hechizo Rejuvenecimiento.' },
+          { id: 'r_swiftmend', r: 3, c: 3, max: 1, name: 'Arreglo rápido', icon: 'inv_relics_idolofrejuvenation', desc: 'Sana al instante a un objetivo con tu Rejuvenecimiento o Recrecimiento por el total de su efecto periódico sin consumirlo.' },
+          { id: 'r_ns', r: 4, c: 0, max: 1, req: 'r_naturalist', name: 'Rapidez de la Naturaleza', icon: 'spell_nature_ravenform', desc: 'Al activarlo, tu siguiente hechizo de Naturaleza (Toque de sanación o Crecimiento salvaje) se lanza al instante.' },
+          { id: 'r_living', r: 4, c: 1, max: 3, name: 'Espíritu vivo', icon: 'spell_nature_giftofthewaterspirit', desc: 'Aumenta un 5/10/15% tu espíritu total.' },
+          { id: 'r_tranq', r: 4, c: 3, max: 2, name: 'Tranquilidad mejorada', icon: 'spell_nature_tranquility', desc: 'Reduce un 50/100% la amenaza causada por Tranquilidad y un 30/60% su tiempo de reutilización.' },
+          { id: 'r_regrowth', r: 5, c: 2, max: 5, req: 'r_rejuv', name: 'Recrecimiento mejorado', icon: 'spell_nature_resistnature', desc: 'Aumenta un 10/20/30/40/50% la probabilidad de golpe crítico de tus hechizos de Recrecimiento.' },
+          { id: 'r_wildgrowth', r: 6, c: 1, max: 1, req: 'r_living', name: 'Crecimiento salvaje', icon: 'spell_nature_resistnature', desc: 'Sana al objetivo y a su grupo durante 7 s (43,5 m de radio). La sanación es más rápida al principio y se ralentiza al final.' }
+        ]
+      }
+    };
+
+    const SPEC_BUILDS = {
+      equilibrio: {
+        label: '31 / 0 / 20',
+        points: {
+          e_starlight: 5, e_genesis: 5, e_moonglow: 3, e_moonstars: 2, e_majesty: 2, e_reach: 2,
+          e_splendor: 1, e_swarm: 1, e_vengeance: 5, e_grace: 1, e_eclipse: 3, e_moonkin: 1,
+          r_focus: 5, r_hotw: 5, r_naturalist: 5, r_reflection: 3, r_subtlety: 2
+        },
+        reasons: {
+          e_starlight: 'Reduce 0,5 s Cólera y Fuego estelar y ahorra 50% de maná en Cólera.',
+          e_eclipse: '+20% crítico a Cólera y reduce 0,5 s tus siguientes 2 Fuego estelar.',
+          e_moonkin: '+10% daño Arcano/Naturaleza, +3% crítico de grupo y doble proc de Augurio.',
+          r_naturalist: '+10% a todo el daño infligido: imprescindible en WoW: Forever.',
+          r_reflection: 'Mantiene un 50% de regeneración de maná mientras lanzas hechizos.'
+        }
+      },
+      gato: {
+        label: '7 / 34 / 10',
+        points: {
+          e_genesis: 5, e_majesty: 2,
+          f_ferocity: 5, f_furor: 5, f_swift: 2, f_shred: 3, f_savage: 2, f_claws: 2,
+          f_pred: 3, f_disc: 1, f_frenzy: 2, f_lotp: 1, f_natinst: 2, f_rend: 5, f_shifting: 1,
+          r_hotw: 5, r_naturalist: 5
+        },
+        reasons: {
+          e_majesty: '+4% probabilidad de golpe crítico cuerpo a cuerpo con solo 2 puntos.',
+          f_swift: '+30% velocidad de movimiento y +4% esquivar en Forma felina.',
+          f_disc: 'Mordedura feroz mantiene el daño extra sin vaciarte la energía sobrante.',
+          f_rend: '+15% daño cuerpo a cuerpo contra objetivos que sangran.',
+          f_shifting: 'Convierte maná en 40 de energía al instante en Forma felina.',
+          r_hotw: '+10% Fuerza en Forma felina.',
+          r_naturalist: '+10% a todo tu daño físico.'
+        }
+      },
+      oso: {
+        label: '0 / 41 / 10',
+        points: {
+          f_ferocity: 5, f_furor: 5, f_swift: 2, f_instinct: 3, f_thick: 3,
+          f_shred: 3, f_savage: 2, f_charge: 1, f_claws: 2, f_pred: 3,
+          f_lacerate: 1, f_frenzy: 2, f_lotp: 1, f_natinst: 2, f_reaction: 5, f_primal: 1,
+          r_hotw: 5, r_naturalist: 5
+        },
+        reasons: {
+          f_thick: 'Aumenta masivamente tu armadura base en Forma de oso.',
+          f_lacerate: 'Sangrado acumulable hasta 5 veces con altísima generación de amenaza.',
+          f_reaction: '+5% esquivar y 5 de ira garantizados cada vez que esquivas.',
+          f_primal: 'Mordisco primigenio: golpe final de altísima amenaza para tanquear.',
+          r_hotw: '+20% Aguante en Forma de oso y oso temible.',
+          r_naturalist: '+10% daño y amenaza total.'
+        }
+      },
+      restauracion: {
+        label: '11 / 0 / 40',
+        points: {
+          e_genesis: 5, e_moonglow: 3, e_majesty: 2, e_splendor: 1,
+          r_focus: 5, r_hotw: 5, r_naturalist: 5, r_reflection: 3, r_subtlety: 1,
+          r_gift: 5, r_bloom: 1, r_tranquil: 5, r_rejuv: 3, r_swiftmend: 1,
+          r_ns: 1, r_living: 3, r_regrowth: 1, r_wildgrowth: 1
+        },
+        reasons: {
+          e_genesis: '+10% a todas tus sanaciones periódicas (HoTs).',
+          e_splendor: '+3 s en Rejuvenecimiento y +6 s en Recrecimiento.',
+          r_bloom: 'Cura extra por 100% de tu espíritu cuando expiran tus HoTs.',
+          r_swiftmend: 'Arreglo rápido cura el total del HoT al instante sin consumirlo.',
+          r_wildgrowth: 'Crecimiento salvaje: sanación inteligente de grupo clave en raids.'
+        }
+      }
+    };
+
+    const DATA = {
+      blizzardSummary: [
+        'Rediseño completo de los 52 talentos del Druida (Equilibrio, Combate feral y Recuperación) con Eclipse, Lacerar, Mordisco primigenio, Poder cambiante, Florecer y Crecimiento salvaje.',
+        'Nueva raza oficial jugable: los célicos (Formavientos en la Horda y Orden Eminente en la Alianza), con inicio en la Isla de Zephras.',
+        'Nuevas zonas y contenido continuo en Azeroth: Isla de Zephras, Clarofluvial y Monte Hyjal, además de mecánicas de acampada y ventajas de cuenta.',
+        'Consumibles, pociones, encantamientos de arma y raciales usables sin salir de transformación; daño Feral escalado por DPS del arma y acceso a armas de asta.',
+        'Furia del tigre y Fuego feérico (feral) salen del libro clásico; Poder cambiante (talento 31) gestiona la energía en Gato y Fuego feérico base puede usarse en forma.',
+        'Habilidades clave adelantadas en instructor: Revivir (nv. 12), Forma felina mediante misión de clase al 20 y Arreglo rápido sin consumir el HoT.'
+      ],
+      patches: [
+        {
+          date: '2026-11-26',
+          title: 'Build 1.60.1.71139 · Renovación de talentos de Equilibrio',
+          link: 'https://worldofwarcraft.blizzard.com/es-es/forever',
+          summary: 'Starlight Wrath reduce Cólera y Fuego estelar; Moon and Stars (2 rangos), Dreamstate en fila 6, Eclipse +20% crítico de Cólera y +10% daño en Forma de lechúcico lunar.'
+        },
+        {
+          date: '2026-11-10',
+          title: 'Correcciones en vivo: Recuperación y Arreglo rápido',
+          link: 'https://foreverwow.es/talentos-druida.html',
+          summary: 'Arreglo rápido ya no consume el Rejuvenecimiento/Recrecimiento activo y Rapidez de la Naturaleza hace instantáneo Crecimiento salvaje.'
+        },
+        {
+          date: '2026-11-04',
+          title: '¡Lanzamiento oficial de World of Warcraft: Forever!',
+          link: 'https://worldofwarcraft.blizzard.com/es-es/forever',
+          summary: 'Disponible con los célicos (Isla de Zephras), Clarofluvial, Monte Hyjal y el rediseño completo de clases y especializaciones.'
+        }
+      ],
+      leveling: {
+        stages: [
+          {
+            badge: 'Nv. 1–19 · Arranque híbrido',
+            color: 'text-sky-400',
+            title: 'Hechizos + Forma de oso (Nv. 10)',
+            text: 'Del 1 al 10 sube lanzando Cólera y Fuego lunar. Al 10 haz la misión de Forma de oso: abre con Fuego lunar + Espinas y remata en Oso sin gastar maná.'
+          },
+          {
+            badge: 'Nv. 20–39 · Rey del leveo',
+            color: 'text-amber-400',
+            title: 'Feral Gato (y Oso para élites)',
+            text: 'Al 20 desbloqueas Forma felina y Presteza feral (+30% velocidad en exteriores). Cero tiempos muertos bebiendo agua; cambia a Oso solo en pulls de 3+ enemigos.'
+          },
+          {
+            badge: 'Nv. 40–60 · Punto de inflexión',
+            color: 'text-emerald-400',
+            title: 'Salto opcional a Equilibrio o seguir Feral',
+            text: 'Al 40 desbloqueas Forma de lechúcico lunar y Huracán: aquí ya renta pasarse a Equilibrio si prefieres jugar a distancia. Recuperación solo renta si subes 100% en grupo o al llegar al 60.'
+          }
+        ],
+        races: [
+          {
+            name: 'Elfo de la Noche',
+            faction: 'alianza',
+            racials: [
+              'Fusión de las sombras: sigilo extra fuera de combate para beber o evitar patrullas.',
+              'Rapidez: +1% probabilidad de esquivar (excelente para Feral Oso).',
+              'Espíritu de fuego fatuo: +50% velocidad al volver a tu cadáver.'
+            ]
+          },
+          {
+            name: 'Tauren',
+            faction: 'horda',
+            racials: [
+              'Pisotón de guerra: aturdimiento en área de 2 s ideal para curarte o cortar hechizos.',
+              'Robustez: +5% salud total (top para Feral Oso).',
+              'Cultivo: +15 a Herboristería y recolección más rápida.'
+            ]
+          },
+          {
+            name: 'Los célicos (Isla de Zephras)',
+            faction: 'neutral',
+            racials: [
+              'Nueva raza oficial de WoW: Forever: elige entre la Orden Eminente (Alianza) o los Formavientos (Horda).',
+              'Inicio exclusivo en la Isla de Zephras con instructor de druidas propio y formas únicas.',
+              'Gran versatilidad para jugar Equilibrio, Feral o Recuperación desde el nivel 1.'
+            ]
+          }
+        ],
+        routes: [
+          { range: '1–10', faction: 'alianza', zones: 'Teldrassil', dungeons: 'Ninguna', tip: 'Mantén Marca de lo Salvaje y Espinas siempre activos.' },
+          { range: '1–10', faction: 'horda', zones: 'Mulgore', dungeons: 'Ninguna', tip: 'Aprovecha Herboristería y Desuello desde nivel 5.' },
+          { range: '10–20', faction: 'alianza', zones: 'Costa Oscura → Loch Modan / Páramos de Poniente', dungeons: 'Las Minas de la Muerte', tip: 'Haz las misiones de Forma de oso (10), Curar veneno (14) y Acuática (16).' },
+          { range: '10–20', faction: 'horda', zones: 'Los Baldíos → Bosque de Argénteos', dungeons: 'Cuevas de los Lamentos', tip: 'Consigue el Bastón de los Lamentos en Cuevas de los Lamentos.' },
+          { range: '20–30', faction: 'alianza', zones: 'Vallefresno → Los Humedales → Bosque del Ocaso', dungeons: 'Mazmorras de Ventormenta', tip: 'Prioriza Presteza feral (2/2) para moverte un 30% más rápido.' },
+          { range: '20–30', faction: 'horda', zones: 'Sierra Espolón → Laderas de Trabalomas → Mil Agujas', dungeons: 'Horado Rajacieno', tip: 'Entrena Forma felina al 20 y compra armas de asta/mazas con buen DPS.' },
+          { range: '30–40', faction: 'neutral', zones: 'Vega de Tuercespina → Desolace → Tierras Altas de Arathi', dungeons: 'Monasterio Escarlata', tip: 'Guarda un set de Intelecto en la mochila si quieres curar mazmorras.' },
+          { range: '40–50', faction: 'neutral', zones: 'Tanaris → Feralas → Tierras del Interior', dungeons: 'Zul\'Farrak · Maraudon', tip: 'Al 40 decides si seguir Feral o cambiar a Equilibrio (Lechúcico + Huracán).' },
+          { range: '50–60', faction: 'neutral', zones: 'Cráter de Un\'Goro → Frondavil → Tierras de la Peste → Monte Hyjal', dungeons: 'Bastión Fauceoscura · BRD · Stratholme · Scholomance', tip: 'Empieza a farmear tu Tier 0, reputación con Guardianes de Hyjal y la cadena de Onyxia.' }
+        ],
+        classQuests: [
+          { level: 10, faction: 'alianza', questId: 5921, name: 'Claro de la Luna (Forma de oso)', desc: 'Inicia en Darnassus/Teldrassil y culmina ante el Gran Espíritu Oso en Claro de la Luna.' },
+          { level: 10, faction: 'horda', questId: 5922, name: 'Claro de la Luna (Forma de oso)', desc: 'Inicia en Cima del Trueno y te lleva a Claro de la Luna para completar la prueba del Oso.' },
+          { level: 14, faction: 'alianza', questId: 6121, name: 'Lecciones nuevas (Curar veneno)', desc: 'Purifica animales enfermos en Costa Oscura para desbloquear Curar veneno.' },
+          { level: 14, faction: 'horda', questId: 6126, name: 'Lecciones nuevas (Curar veneno)', desc: 'Purifica gacelas enfermas en Los Baldíos para obtener Curar veneno.' },
+          { level: 16, faction: 'alianza', questId: 272, name: 'Prueba del león marino (Forma acuática)', desc: 'Reúne los colgantes sumergidos en Costa Oscura y Páramos de Poniente.' },
+          { level: 16, faction: 'horda', questId: 30, name: 'Prueba del león marino (Forma acuática)', desc: 'Reúne los colgantes sumergidos en Los Baldíos y Bosque de Argénteos.' },
+          { level: 20, faction: 'neutral', questId: 5925, name: 'Forma felina (Misión de clase Forever)', desc: 'Misión obligatoria al nivel 20 en Claro de la Luna para desbloquear la Forma felina.' }
+        ]
+      },
+      professions: [
+        { pair: 'Herboristería + Alquimia', focus: 'Leveo · Raids · Oro', why: 'Recolectas hierbas a gran velocidad con Forma de viaje y fabricas tus propios frascos, elixires y pociones de maná.' },
+        { pair: 'Desuello + Peletería', focus: 'Leveo · Pre-BiS Feral', why: 'Permite fabricar piezas Pre-BiS de cuero (como el conjunto de Demosaurio en Un\'Goro) mientras subes.' },
+        { pair: 'Ingeniería + Minería', focus: 'Tanque · PvE Avanzado · PvP', why: 'Granadas y dinamita para amenaza en área en Forma de oso y gran utilidad en combates de banda.' },
+        { pair: 'Encantamiento + Cocina', focus: 'Soporte de Raid', why: 'Ahorras oro desencantando equipo sobrante y preparas comida de Aguante/Espíritu para cada pull.' }
+      ],
+      macros: [
+        { cat: 'general', title: 'Forma de viaje / Acuática / Gato inteligente', desc: 'Activa Acuática en el agua, Viaje en exteriores y Felina en interiores con un solo botón.', code: '#showtooltip\n/cast [swimming] Forma acuática; [outdoors] Forma de viaje; Forma felina' },
+        { cat: 'general', title: 'Estimular a Mouseover o Propio', desc: 'Lanza Estimular al aliado bajo el cursor o a ti mismo si no apuntas a nadie.', code: '#showtooltip Estimular\n/cast [@mouseover,help,nodead][help,nodead][@player] Estimular' },
+        { cat: 'general', title: 'Fuego feérico universal (En cualquier forma)', desc: 'En WoW: Forever Fuego feérico base puede lanzarse en Oso, Gato o Lechúcico; aplica al cursor o al objetivo.', code: '#showtooltip Fuego feérico\n/cast [@mouseover,harm,nodead][] Fuego feérico' },
+        { cat: 'general', title: 'Cancelar forma + Montura', desc: 'Sale de cualquier transformación y monta instantáneamente.', code: '#showtooltip\n/cancelform\n/use [nomounted] Riendas de sable de la noche rayado' },
+        { cat: 'gato', title: 'Acechar seguro (sin cancelar sigilo)', desc: 'Entra en Forma felina y activa Acechar sin sacarte de sigilo aunque pulses varias veces.', code: '#showtooltip Acechar\n/cast [nostance:3] Forma felina\n/cast !Acechar' },
+        { cat: 'gato', title: 'Abalanzarse en sigilo / Triturar en combate', desc: 'Unifica apertura en sigilo y ataque principal por la espalda en una sola tecla.', code: '#showtooltip\n/cast [stealth] Abalanzarse; Triturar' },
+        { cat: 'gato', title: 'Carrerilla + Forma felina', desc: 'Te transforma en Gato si no lo estás y activa Carrerilla de inmediato.', code: '#showtooltip Carrerilla\n/cast [nostance:3] Forma felina\n/cast Carrerilla' },
+        { cat: 'oso', title: 'Carga feral a Mouseover / Objetivo', desc: 'Carga al objetivo bajo el ratón para cortar lanzamientos sin perder tu objetivo actual.', code: '#showtooltip Carga feral\n/cast [@mouseover,harm,nodead][] Carga feral' },
+        { cat: 'oso', title: 'Bramido + Autoataque', desc: 'Provoca al enemigo y asegura que tu ataque automático comience al instante.', code: '#showtooltip Bramido\n/startattack\n/cast Bramido' },
+        { cat: 'oso', title: 'Magullar + Fuego feérico', desc: 'Genera amenaza máxima en un solo objetivo combinando Magullar y Fuego feérico base (usable en Oso en Forever).', code: '#showtooltip Magullar\n/startattack\n/cast Magullar\n/cast Fuego feérico' },
+        { cat: 'equilibrio', title: 'Cólera + Fuego lunar (con Shift)', desc: 'Lanza Cólera normalmente o Fuego lunar manteniendo Shift.', code: '#showtooltip\n/cast [mod:shift] Fuego lunar; Cólera' },
+        { cat: 'equilibrio', title: 'Raíces enredadoras a Mouseover', desc: 'Controla un enemigo secundario sin cambiar de objetivo principal.', code: '#showtooltip Raíces enredadoras\n/cast [@mouseover,harm,nodead][] Raíces enredadoras' },
+        { cat: 'equilibrio', title: 'Cancelar Lechúcico + Renacer', desc: 'Sale de Forma de lechúcico y resucita en combate al aliado seleccionado.', code: '#showtooltip Renacer\n/cancelform\n/cast [@mouseover,help,dead][help,dead] Renacer' },
+        { cat: 'restauracion', title: 'Sanación instantánea (Rapidez + Toque)', desc: 'Activa Rapidez de la Naturaleza y lanza Toque de sanación instantáneo al cursor (también sirve con Crecimiento salvaje).', code: '#showtooltip Rapidez de la Naturaleza\n/cast Rapidez de la Naturaleza\n/cast [@mouseover,help,nodead][help,nodead][@player] Toque de sanación' },
+        { cat: 'restauracion', title: 'Rejuvenecimiento a Mouseover', desc: 'Aplica Rejuvenecimiento pasando el ratón por los marcos de banda.', code: '#showtooltip Rejuvenecimiento\n/cast [@mouseover,help,nodead][help,nodead][@player] Rejuvenecimiento' },
+        { cat: 'restauracion', title: 'Arreglo rápido a Mouseover (Sin consumir HoT)', desc: 'Sana al instante el total de tu Rejuvenecimiento o Recrecimiento activo sin consumirlo en WoW: Forever.', code: '#showtooltip Arreglo rápido\n/cast [@mouseover,help,nodead][help,nodead][@player] Arreglo rápido' }
+      ],
+      rotations: {
+        equilibrio: {
+          leveling: [
+            { lvl: 'Nv. 1+', text: `Abre a máxima distancia con ${whSpell(5176, 'Cólera')} seguido de ${whSpell(8921, 'Fuego lunar')}.` },
+            { lvl: 'Nv. 10+', text: `Mantén ${whSpell(467, 'Espinas')} activo; si el enemigo se acerca, usa ${whSpell(339, 'Raíces enredadoras')} o remata en Oso para ahorrar maná.` },
+            { lvl: 'Nv. 20+', text: `Aplica ${whSpell(5570, 'Enjambre de insectos')} para reducir el daño recibido mientras lanzas ${whSpell(2912, 'Fuego estelar')}.` },
+            { lvl: 'Nv. 40+', text: `Activa ${whSpell(24858, 'Forma de lechúcico')} y usa ${whSpell(16914, 'Huracán')} (desbloqueado al 40) en grupos grandes con ${whSpell(22812, 'Piel de corteza')}.` }
+          ],
+          raid: [
+            { lvl: 'Nv. 60', text: `Mantén ${whSpell(770, 'Fuego feérico')} en el jefe si no hay otro Druida aplicándolo.` },
+            { lvl: 'Nv. 60', text: `Mantén ${whSpell(8921, 'Fuego lunar')} y ${whSpell(5570, 'Enjambre de insectos')} activos sin pisar el último tick.` },
+            { lvl: 'Nv. 60', text: `Alterna ${whSpell(2912, 'Fuego estelar')} (Eclipse Lunar) y ${whSpell(5176, 'Cólera')} (Eclipse Solar) aprovechando Gracia de la Naturaleza.` },
+            { lvl: 'Nv. 40+', text: `Usa ${whSpell(29166, 'Estimular')} al 40% de maná y bebe pociones de maná a enfriamiento (permitido en Forma de lechúcico).` }
+          ]
+        },
+        gato: {
+          leveling: [
+            { lvl: 'Nv. 20+', text: `Inicia en ${whSpell(768, 'Forma felina')} con ${whSpell(5215, 'Acechar')} y abre con ${whSpell(6785, 'Devastar')} o ${whSpell(9005, 'Abalanzarse')}.` },
+            { lvl: 'Nv. 20+', text: `Usa ${whSpell(1082, 'Garra')} y ${whSpell(1822, 'Arañazo')} de frente cuando estés solo.` },
+            { lvl: 'Nv. 32+', text: `Remata a 4–5 puntos de combo con ${whSpell(22568, 'Mordedura feroz')} en enemigos que mueran rápido.` },
+            { lvl: 'Nv. 20+', text: `Al terminar el combate, cura con ${whSpell(774, 'Rejuvenecimiento')} y vuelve a Gato: cero pausas para beber.` }
+          ],
+          raid: [
+            { lvl: 'Nv. 60', text: `Mantén ${whSpell(770, 'Fuego feérico')} activo (usable en Forma felina en Forever) y colócate siempre a la espalda del jefe.` },
+            { lvl: 'Nv. 22+', text: `Genera puntos de combo con ${whSpell(5221, 'Triturar')} (especialmente cuando salte Augurio de claridad gratis) y mantén ${whSpell(1822, 'Arañazo')} para activar Desgarrar y rasgar (+15% daño).` },
+            { lvl: 'Nv. 20+', text: `A 5 puntos de combo aplica ${whSpell(1079, 'Destripar')} si el jefe vivirá más de 12 s; si no, ${whSpell(22568, 'Mordedura feroz')} (gracias a Disciplina depredadora no te vacía la energía).` },
+            { lvl: 'Nv. 60', text: `Activa Poder cambiante (talento 31) para convertir maná en 40 de energía en ventanas de daño y usa pociones/elixires sin salir de Forma felina.` }
+          ]
+        },
+        oso: {
+          leveling: [
+            { lvl: 'Nv. 10+', text: `Abre a distancia con ${whSpell(8921, 'Fuego lunar')}, entra en ${whSpell(5487, 'Forma de oso')} y activa ${whSpell(5229, 'Enfurecer')}.` },
+            { lvl: 'Nv. 10+', text: `Usa ${whSpell(6807, 'Magullar')} como ataque principal y ${whSpell(99, 'Rugido desmoralizador')} para reducir el daño recibido.` },
+            { lvl: 'Nv. 20+', text: `En grupos de 3+ enemigos spammea ${whSpell(779, 'Flagelo')} manteniendo ${whSpell(467, 'Espinas')}.` }
+          ],
+          raid: [
+            { lvl: 'Nv. 60', text: `Inicia con ${whSpell(770, 'Fuego feérico')} (usable en Oso) y ${whSpell(16979, 'Carga feral')} para fijar amenaza al instante.` },
+            { lvl: 'Nv. 60', text: `Prioriza Mordisco primigenio (talento 31) a enfriamiento, mantén 5 cargas de Lacerar y encola ${whSpell(6807, 'Magullar')} con la ira sobrante.` },
+            { lvl: 'Nv. 60', text: `En pulls de área alterna ${whSpell(779, 'Flagelo')} y ${whSpell(99, 'Rugido desmoralizador')}; guarda ${whSpell(6795, 'Bramido')} para recuperar enemigos sueltos.` }
+          ]
+        },
+        restauracion: {
+          leveling: [
+            { lvl: 'Nv. 15+', text: `Guarda equipo de Intelecto/Espíritu en la mochila: puedes curar cualquier mazmorra hasta el 55 sin respec.` },
+            { lvl: 'Nv. 15+', text: `Mantén ${whSpell(774, 'Rejuvenecimiento')} en el tanque y usa ${whSpell(5185, 'Toque de sanación')} con rangos adaptados al daño.` },
+            { lvl: 'Nv. 24+', text: `Usa ${whSpell(2782, 'Eliminar maldición')} y ${whSpell(2893, 'Suprimir veneno')} para ahorrar muchísimo daño al grupo.` }
+          ],
+          raid: [
+            { lvl: 'Nv. 60', text: `Mantén ${whSpell(774, 'Rejuvenecimiento')} activo en los tanques (al expirar salta Florecer) y usa Arreglo rápido ante picos de daño: en Forever NO consume el HoT.` },
+            { lvl: 'Nv. 60', text: `Usa Crecimiento salvaje cuando 3 o más miembros del grupo reciban daño en área.` },
+            { lvl: 'Nv. 60', text: `Reserva Rapidez de la Naturaleza + ${whSpell(5185, 'Toque de sanación')} (o Crecimiento salvaje) para salvar al tanque o al grupo al instante.` },
+            { lvl: 'Nv. 40+', text: `Coordina ${whSpell(29166, 'Estimular')} en ti mismo o en el sanador con menos maná y usa ${whSpell(740, 'Tranquilidad')} con ${whSpell(22812, 'Piel de corteza')}.` }
+          ]
+        }
+      },
+      weapons: {
+        equilibrio: [
+          { level: 10, id: 2030, name: 'Bastón nudoso', type: 'Bastón', source: 'Misiones / Vendedor inicial', faction: 'neutral', note: 'Buen bastón de transición hasta Cuevas de los Lamentos.' },
+          { level: 20, id: 6505, name: 'Bastón de la Luna Creciente', type: 'Bastón', source: 'Cuevas de los Lamentos (Misión)', faction: 'neutral', note: 'Excelente intelecto y espíritu hasta el 30.' },
+          { level: 30, id: 7713, name: 'Vara de ilusionista', type: 'Bastón', source: 'Monasterio Escarlata (Biblioteca)', faction: 'neutral', note: 'Gran salto de intelecto y espíritu.' },
+          { level: 40, id: 873, name: 'Bastón de Jordán', type: 'Bastón', source: 'Botín de mundo / Subasta', faction: 'neutral', note: 'Poder con hechizos sobresaliente.' },
+          { level: 50, id: 10844, name: 'Aguja de Hakkari', type: 'Bastón', source: 'Templo Sumergido', faction: 'neutral', note: 'Sólido puente hasta nivel 60.' },
+          { level: 60, id: 18534, name: 'Vara del Ogro Magi', type: 'Bastón', source: 'La Masacre (Tributo)', faction: 'neutral', note: 'Pre-BiS con crítico y poder con hechizos.' }
+        ],
+        gato: [
+          { level: 10, id: 2030, name: 'Bastón nudoso', type: 'Bastón', source: 'Misiones nv. 10', faction: 'neutral', note: 'Buen DPS base para escalado Feral.' },
+          { level: 20, id: 6505, name: 'Bastón de la Luna Creciente', type: 'Bastón', source: 'Cuevas de los Lamentos', faction: 'neutral', note: 'Excelentes atributos generales al 20.' },
+          { level: 30, id: 9449, name: 'Aplastador manual', type: 'Maza 2M', source: 'Gnomeregan (Pummeler)', faction: 'neutral', note: 'Fuerza, agilidad y alto DPS base al 30.' },
+          { level: 40, id: 13056, name: 'Atacante frenético', type: 'Arma de asta', source: 'Botín de mundo / Subasta', faction: 'neutral', note: 'Aprovecha el nuevo acceso a armas de asta y escalado Feral en Forever.' },
+          { level: 50, id: 11809, name: 'Cólera de llamas', type: 'Arma de asta', source: 'Profundidades de Roca Negra', faction: 'neutral', note: 'Alto DPS base de arma de asta para escalar Triturar y Mordedura feroz.' },
+          { level: 60, id: 18725, name: 'Pacificador', type: 'Arma de asta', source: 'Stratholme (Magistrado Barthilas)', faction: 'neutral', note: 'Arma de asta Pre-BiS con +56 Poder de ataque y +1% crítico.' }
+        ],
+        oso: [
+          { level: 10, id: 2030, name: 'Bastón nudoso', type: 'Bastón', source: 'Misiones nv. 10', faction: 'neutral', note: 'Daño base inicial en Oso.' },
+          { level: 20, id: 6505, name: 'Bastón de la Luna Creciente', type: 'Bastón', source: 'Cuevas de los Lamentos', faction: 'neutral', note: 'Aguante sólido para tanquear.' },
+          { level: 30, id: 9449, name: 'Aplastador manual', type: 'Maza 2M', source: 'Gnomeregan', faction: 'neutral', note: 'Excelente fuerza y amenaza temprana.' },
+          { level: 40, id: 7723, name: 'Poderío de Mograine', type: 'Maza 2M', source: 'Monasterio Escarlata (Catedral)', faction: 'neutral', note: 'Gran fuerza y aguante para el tramo 39–48.' },
+          { level: 50, id: 17743, name: 'Resplandor de Resurgimiento', type: 'Bastón', source: 'Maraudon (Misión)', faction: 'neutral', note: 'Muy buena supervivencia y atributos.' },
+          { level: 60, id: 18531, name: 'Maza implacable', type: 'Maza 2M', source: 'La Masacre (Tributo)', faction: 'neutral', note: '+250 armadura y defensa extra para tanquear Cima Hyjal y Onyxia.' }
+        ],
+        restauracion: [
+          { level: 10, id: 2030, name: 'Bastón nudoso', type: 'Bastón', source: 'Misiones iniciales', faction: 'neutral', note: 'Sencillo para arrancar en nivel 10.' },
+          { level: 20, id: 6505, name: 'Bastón de la Luna Creciente', type: 'Bastón', source: 'Cuevas de los Lamentos', faction: 'neutral', note: 'Mejor opción temprana de intelecto y espíritu.' },
+          { level: 30, id: 7713, name: 'Vara de ilusionista', type: 'Bastón', source: 'Monasterio Escarlata', faction: 'neutral', note: 'Intelecto y espíritu equilibrados.' },
+          { level: 40, id: 7721, name: 'Mano de la Rectitud', type: 'Maza 1M', source: 'Monasterio Escarlata (Catedral)', faction: 'neutral', note: 'Combínala con una mano izquierda de espíritu.' },
+          { level: 50, id: 11923, name: 'Martillo de la Gracia', type: 'Maza 1M', source: 'Profundidades de Roca Negra', faction: 'neutral', note: '+31 sanación: dura hasta nivel 60.' },
+          { level: 60, id: 11923, name: 'Martillo de la Gracia + Mano izq.', type: 'Maza 1M', source: 'Profundidades de Roca Negra', faction: 'neutral', note: 'Referencia Pre-BiS de sanación.' }
+        ]
+      },
+      prebis: {
+        equilibrio: [
+          { slot: 'Cabeza', s: [18727, 'Yelmo de plumaje carmesí'], a: [16720, 'Capucha de Corazón Salvaje'], b: [10504, 'Gafas de lente verde'] },
+          { slot: 'Cuello', s: [18691, 'Colgante del Consejero Oscuro'], a: [12103, 'Talismán de estrella'], b: [13141, 'Diente de Gnarr'] },
+          { slot: 'Hombros', s: [11782, 'Manto boreal'], a: [16718, 'Bufas de Corazón Salvaje'], b: [18681, 'Hombreras de entierro'] },
+          { slot: 'Capa', s: [13386, 'Capa de archivist'], a: [18350, 'Capa de amplificación'], b: [11623, 'Capa de duende'] },
+          { slot: 'Pecho', s: [14152, 'Toga del Archimago / Noche'], a: [16706, 'Jubón de Corazón Salvaje'], b: [18385, 'Toga de luz eterna'] },
+          { slot: 'Muñecas', s: [18497, 'Brazales sublimes'], a: [16714, 'Brazales de Corazón Salvaje'], b: [11766, 'Esposas tejedoras de llamas'] },
+          { slot: 'Manos', s: [13253, 'Manos de poder'], a: [16717, 'Guantes de Corazón Salvaje'], b: [18387, 'Guantes brillantes'] },
+          { slot: 'Cintura', s: [11662, 'Faja de Ban\'thok'], a: [16716, 'Cinturón de Corazón Salvaje'], b: [18740, 'Faja de Thuzadin'] },
+          { slot: 'Piernas', s: [13170, 'Leotardos de sudario celeste'], a: [16719, 'Falda de Corazón Salvaje'], b: [18386, 'Pantalones de Padre'] },
+          { slot: 'Pies', s: [11822, 'Botas de omnisciencia'], a: [16715, 'Botas de Corazón Salvaje'], b: [18735, 'Botas de malevolencia'] },
+          { slot: 'Anillo 1', s: [12543, 'Canción de Piedra de Hierro'], a: [13001, 'Sello de doncella'], b: [18395, 'Aro esmeralda'] },
+          { slot: 'Anillo 2', s: [13001, 'Sello de doncella'], a: [18403, 'Aro de dragón'], b: [11824, 'Anillo ciclónico'] },
+          { slot: 'Abalorio 1', s: [12930, 'Caña de Briarwood'], a: [13968, 'Ojo de la Bestia'], b: [11832, 'Ráfaga de poder'] },
+          { slot: 'Abalorio 2', s: [13968, 'Ojo de la Bestia'], a: [18470, 'Sello real de Eldre\'Thalas'], b: [11819, 'Segunda oportunidad'] },
+          { slot: 'Arma', s: [18534, 'Vara del Ogro Magi'], a: [13349, 'Bastón de los Maestros'], b: [11932, 'Guía del Sabio'] },
+          { slot: 'Ídolo', s: [23197, 'Ídolo de la Luna'], a: [22398, 'Ídolo de rejuvenecimiento'], b: [22397, 'Ídolo de ferocidad'] }
+        ],
+        gato: [
+          { slot: 'Cabeza', s: [13404, 'Máscara de los Impíos'], a: [8345, 'Yelmo de cabeza de lobo'], b: [16720, 'Capucha de Corazón Salvaje'] },
+          { slot: 'Cuello', s: [15411, 'Marca de Fordring'], a: [11933, 'Joyel imperial'], b: [18723, 'Collar de diente'] },
+          { slot: 'Hombros', s: [12927, 'Hombreras de ataque verdadero'], a: [12082, 'Bufas de escamas de dragón'], b: [16718, 'Bufas de Corazón Salvaje'] },
+          { slot: 'Capa', s: [13340, 'Capa del Barón Negro'], a: [13203, 'Capa de tela de sangre'], b: [18541, 'Capa de vigilancia'] },
+          { slot: 'Pecho', s: [14637, 'Armadura cadavérica'], a: [12793, 'Pechera de acechador'], b: [16706, 'Jubón de Corazón Salvaje'] },
+          { slot: 'Muñecas', s: [12966, 'Brazales de niebla negra'], a: [18375, 'Brazales de eclipse'], b: [16714, 'Brazales de Corazón Salvaje'] },
+          { slot: 'Manos', s: [15063, 'Guanteletes de demosaurio'], a: [13258, 'Guanteletes de matanza'], b: [16717, 'Guantes de Corazón Salvaje'] },
+          { slot: 'Cintura', s: [13252, 'Faja de corredor de nubes'], a: [14636, 'Cinturón cadavérico'], b: [16716, 'Cinturón de Corazón Salvaje'] },
+          { slot: 'Piernas', s: [15062, 'Leotardos de demosaurio'], a: [14577, 'Calzas de plaga'], b: [16719, 'Falda de Corazón Salvaje'] },
+          { slot: 'Pies', s: [12553, 'Botas de caminante veloz'], a: [14641, 'Botas cadavéricas'], b: [16715, 'Botas de Corazón Salvaje'] },
+          { slot: 'Anillo 1', s: [17713, 'Anillo de piedra negra'], a: [18500, 'Anillo de dolor'], b: [11815, 'Anillo de agilidad'] },
+          { slot: 'Anillo 2', s: [13098, 'Banda de dolor'], a: [12548, 'Anillo de Magni'], b: [18522, 'Banda del Ogro'] },
+          { slot: 'Abalorio 1', s: [11815, 'Mano de Justicia'], a: [13965, 'Insignia de Mano Negra'], b: [19120, 'Rúnico de guardia'] },
+          { slot: 'Abalorio 2', s: [13965, 'Insignia de Mano Negra'], a: [18537, 'Piedra de contrapeso'], b: [11810, 'Fuerza de voluntad'] },
+          { slot: 'Arma', s: [18531, 'Maza implacable'], a: [13167, 'Puño de Omokk'], b: [9449, 'Aplastador manual'] },
+          { slot: 'Ídolo', s: [22397, 'Ídolo de ferocidad'], a: [23198, 'Ídolo de brutalidad'], b: [22398, 'Ídolo de rejuvenecimiento'] }
+        ],
+        oso: [
+          { slot: 'Cabeza', s: [13404, 'Máscara de los Impíos'], a: [14539, 'Yelmo de hueso'], b: [16720, 'Capucha de Corazón Salvaje'] },
+          { slot: 'Cuello', s: [13177, 'Amuleto de Medallón'], a: [15411, 'Marca de Fordring'], b: [18381, 'Ojo de maldad'] },
+          { slot: 'Hombros', s: [12927, 'Hombreras de ataque verdadero'], a: [16718, 'Bufas de Corazón Salvaje'], b: [11874, 'Hombreras de hierro'] },
+          { slot: 'Capa', s: [13397, 'Capa de piel de piedra'], a: [18495, 'Capa de escama roja'], b: [11930, 'Capa de emperador'] },
+          { slot: 'Pecho', s: [12757, 'Pechera de sed de sangre'], a: [15064, 'Pechera de oso de guerra'], b: [16706, 'Jubón de Corazón Salvaje'] },
+          { slot: 'Muñecas', s: [12966, 'Brazales de niebla negra'], a: [18726, 'Brazales de piel dura'], b: [16714, 'Brazales de Corazón Salvaje'] },
+          { slot: 'Manos', s: [15063, 'Guanteletes de demosaurio'], a: [18377, 'Guantes de piel gruesa'], b: [16717, 'Guantes de Corazón Salvaje'] },
+          { slot: 'Cintura', s: [13252, 'Faja de corredor de nubes'], a: [14502, 'Cinturón de escarcha'], b: [16716, 'Cinturón de Corazón Salvaje'] },
+          { slot: 'Piernas', s: [15062, 'Leotardos de demosaurio'], a: [11821, 'Calzas de guerra'], b: [16719, 'Falda de Corazón Salvaje'] },
+          { slot: 'Pies', s: [18716, 'Botas de ceniza'], a: [16715, 'Botas de Corazón Salvaje'], b: [12553, 'Botas de caminante veloz'] },
+          { slot: 'Anillo 1', s: [11669, 'Anillo de Naglering'], a: [15855, 'Anillo de protección'], b: [17713, 'Anillo de piedra negra'] },
+          { slot: 'Anillo 2', s: [15855, 'Anillo de protección'], a: [18399, 'Anillo de aguante'], b: [13098, 'Banda de dolor'] },
+          { slot: 'Abalorio 1', s: [13966, 'Marca de Tiranía'], a: [11811, 'Humo del Corazón de la Montaña'], b: [11810, 'Fuerza de voluntad'] },
+          { slot: 'Abalorio 2', s: [11811, 'Humo del Corazón de la Montaña'], a: [11815, 'Mano de Justicia'], b: [13965, 'Insignia de Mano Negra'] },
+          { slot: 'Arma', s: [18420, 'Maza de Guardián'], a: [18531, 'Maza implacable'], b: [13167, 'Puño de Omokk'] },
+          { slot: 'Ídolo', s: [23198, 'Ídolo de brutalidad'], a: [22397, 'Ídolo de ferocidad'], b: [22398, 'Ídolo de rejuvenecimiento'] }
+        ],
+        restauracion: [
+          { slot: 'Cabeza', s: [18490, 'Capucha de visión'], a: [16720, 'Capucha de Corazón Salvaje'], b: [13102, 'Corona de Cassandra'] },
+          { slot: 'Cuello', s: [18723, 'Collar de vida animada'], a: [13141, 'Diente de Gnarr'], b: [18317, 'Colgante de claridad'] },
+          { slot: 'Hombros', s: [15061, 'Hombros vivos'], a: [16718, 'Bufas de Corazón Salvaje'], b: [18510, 'Manto de piel de oculto'] },
+          { slot: 'Capa', s: [18510, 'Piel de lo Salvaje'], a: [18389, 'Capa del cosmos'], b: [13386, 'Capa de archivist'] },
+          { slot: 'Pecho', s: [13346, 'Toga del Exaltado'], a: [15059, 'Pechera viva'], b: [16706, 'Jubón de Corazón Salvaje'] },
+          { slot: 'Muñecas', s: [18525, 'Brazales de prosperidad'], a: [16714, 'Brazales de Corazón Salvaje'], b: [13208, 'Brazales de Bleak Howler'] },
+          { slot: 'Manos', s: [12554, 'Manos del Heraldo Exaltado'], a: [18309, 'Guantes de restauración'], b: [16717, 'Guantes de Corazón Salvaje'] },
+          { slot: 'Cintura', s: [18327, 'Cinturón de látigo'], a: [16716, 'Cinturón de Corazón Salvaje'], b: [14553, 'Faja de misericordia'] },
+          { slot: 'Piernas', s: [18386, 'Leotardos de Padre'], a: [15060, 'Leotardos vivos'], b: [16719, 'Falda de Corazón Salvaje'] },
+          { slot: 'Pies', s: [13954, 'Botas de pies verdes'], a: [16715, 'Botas de Corazón Salvaje'], b: [18507, 'Botas de luna llena'] },
+          { slot: 'Anillo 1', s: [16058, 'Sello de Fordring'], a: [13178, 'Anillo de Rosewine'], b: [18395, 'Aro esmeralda'] },
+          { slot: 'Anillo 2', s: [13178, 'Anillo de Rosewine'], a: [18314, 'Anillo de curación'], b: [13001, 'Sello de doncella'] },
+          { slot: 'Abalorio 1', s: [12930, 'Caña de Briarwood'], a: [18371, 'Talismán de mente'], b: [11819, 'Segunda oportunidad'] },
+          { slot: 'Abalorio 2', s: [18371, 'Talismán de mente'], a: [18470, 'Sello real de Eldre\'Thalas'], b: [11832, 'Ráfaga de poder'] },
+          { slot: 'Arma', s: [11923, 'Martillo de la Gracia'], a: [18534, 'Vara del Ogro Magi'], b: [11932, 'Guía del Sabio'] },
+          { slot: 'Ídolo', s: [22398, 'Ídolo de rejuvenecimiento'], a: [23197, 'Ídolo de la Luna'], b: [22397, 'Ídolo de ferocidad'] }
+        ]
+      },
+      tier05: {
+        summary: 'En WoW: Forever, el set Tier 0.5 (Vestiduras de Corazón Feral) fue rediseñado con 4 versiones especializadas (Equilibrio, Feral Gato, Feral Oso y Recuperación) que comparten los bonos de conjunto (incluyendo el bono de 4 piezas que restaura maná, energía o ira). Puedes elegir qué versión recibir en cada entrega.',
+        goldDeliveries: [
+          { checkId: 't05_st1_2', label: 'Etapa 1 · Entrega Brazales', amount: 20 },
+          { checkId: 't05_st2_3', label: 'Etapa 2 · Vara Vi\'el (40g) + Justa compensación (40g)', amount: 80 },
+          { checkId: 'mat_brazier', label: 'Etapa 4 · Blandón sagrado (Alba Argenta)', amount: 127 }
+        ],
+        requirements: [
+          { id: 't05_req_lvl', text: 'Nivel mínimo 58 (todas las misiones son de nivel 60).' },
+          { id: 't05_req_rep', text: 'Reputación Honorable con el Alba Argenta (para comprar el Blandón sagrado por ~127 oros).' },
+          { id: 't05_req_gold', text: 'Presupuesto total aproximado: ~227 oros en entregas directas (20g + 40g + 40g + ~127g) más materiales de subasta.' },
+          { id: 't05_req_set', text: 'Las 8 piezas completas de Tier 0 (Corazón Salvaje / Wildheart). ¡Ojo: se consumen al mejorarlas!' }
+        ],
+        tier0Pieces: [
+          { slot: 'Brazales', item: whItem(16714, 'Brazales de Corazón Salvaje'), bind: 'BoE (Subasta)', source: 'Enemigos comunes en Stratholme / Scholomance' },
+          { slot: 'Cinturón', item: whItem(16716, 'Cinturón de Corazón Salvaje'), bind: 'BoE (Subasta)', source: 'Scholomance / Cumbre de Roca Negra Inferior' },
+          { slot: 'Guantes', item: whItem(16717, 'Guantes de Corazón Salvaje'), bind: 'BoE (Subasta)', source: 'Stratholme (Lado Vivo)' },
+          { slot: 'Botas', item: whItem(16715, 'Botas de Corazón Salvaje'), bind: 'BoP', source: 'Cumbre de Roca Negra Inferior (Madre Telabrasada)' },
+          { slot: 'Piernas', item: whItem(16719, 'Falda de Corazón Salvaje'), bind: 'BoP', source: 'Stratholme (Barón Osahendido)' },
+          { slot: 'Hombros', item: whItem(16718, 'Bufas de Corazón Salvaje'), bind: 'BoP', source: 'Cumbre de Roca Negra Inferior (Señor Supremo Vermiothalak)' },
+          { slot: 'Cabeza', item: whItem(16720, 'Capucha de Corazón Salvaje'), bind: 'BoP', source: 'Scholomance (Maestro oscuro Gandling)' },
+          { slot: 'Pecho', item: whItem(16706, 'Jubón de Corazón Salvaje'), bind: 'BoP', source: 'Cumbre de Roca Negra Superior (General Drakkisath)' }
+        ],
+        shoppingList: [
+          { id: 'mat_samples', qty: '15x', name: 'Muestras de sangre de Cuna del Invierno (Alianza) o Veneno de Silithus (Horda)', stage: 'Etapa 1', note: 'Se farmean en bestias de Cuna del Invierno o arañas/escorpiones de Silithus.' },
+          { id: 'mat_arcanite', qty: '1x', name: whItem(16006, 'Convertidor de arcanita delicado'), stage: 'Etapa 2', note: 'Ingeniería / Subasta (requiere Barra de arcanita).' },
+          { id: 'mat_essences', qty: '4x', name: whItem(16203, 'Esencia eterna superior'), stage: 'Etapa 2', note: 'Encantamiento / Subasta.' },
+          { id: 'mat_stonescale', qty: '10x', name: whItem(13423, 'Aceite de escama de piedra'), stage: 'Etapa 2', note: 'Alquimia / Subasta.' },
+          { id: 'mat_ash', qty: '1x', name: 'Ceniza volcánica', stage: 'Etapa 2', note: 'Se recoge del suelo junto a los charcos de lava en Las Estepas Ardientes.' },
+          { id: 'mat_fuel', qty: '3x+', name: whItem(9061, 'Combustible de cohete goblin'), stage: 'Etapa 2', note: 'Necesario para activar el Destilador ectoplásmico (lleva de sobra).' },
+          { id: 'mat_darkiron', qty: '3x', name: whItem(11371, 'Barra de hierro negro'), stage: 'Etapa 3', note: 'Minería / Subasta (para La extraña petición de Anthion).' },
+          { id: 'mat_leather', qty: '20x', name: whItem(12810, 'Cuero encantado'), stage: 'Etapa 3', note: 'Encantamiento + Peletería / Subasta.' },
+          { id: 'mat_mooncloth', qty: '3x', name: whItem(14342, 'Tela lunar'), stage: 'Etapa 3', note: 'Sastrería / Subasta.' },
+          { id: 'mat_hide', qty: '4x', name: whItem(15407, 'Pellejo basto curado'), stage: 'Etapa 3', note: 'Peletería / Subasta.' },
+          { id: 'mat_runes', qty: '4x', name: whItem(20520, 'Runa oscura'), stage: 'Etapa 3', note: 'Scholomance / Subasta (para el encantamiento del estandarte).' },
+          { id: 'mat_shards', qty: '8x', name: whItem(14344, 'Fragmento luminoso grande'), stage: 'Etapa 3', note: 'Desencantar equipo azul nv. 55+ / Subasta.' },
+          { id: 'mat_brazier', qty: '1x', name: 'Blandón sagrado (~127 oros)', stage: 'Etapa 4', note: 'Comprado al intendente del Alba Argenta (requiere Honorable).' }
+        ],
+        stages: [
+          {
+            id: 'st1',
+            title: 'Etapa 1 · Brazales de Corazón Feral',
+            reward: 'Mejora: Brazales (Requiere Brazales T0 + 20 oros)',
+            steps: [
+              `Acepta ${whQuest(8905, 'Una propuesta seria')} con Deliana (Forjaz, Alianza) o Mokvar (Orgrimmar, Horda).`,
+              'Consigue 15 muestras de sangre de bestias en Cuna del Invierno (Alianza) o 15 muestras de veneno en Silithus (Horda).',
+              'Entrega las muestras junto con tus Brazales de Corazón Salvaje y 20 oros para recibir tus Brazales Tier 0.5 de tu especialización.'
+            ]
+          },
+          {
+            id: 'st2',
+            title: 'Etapa 2 · Cinturón y Guantes de Corazón Feral',
+            reward: 'Mejora: Cinturón + Guantes (Requiere T0 + 80 oros totales)',
+            steps: [
+              `Viaja a Gadgetzan (Tanaris) para ${whQuest(8922, 'Un dispositivo sobrenatural')} y ${whQuest(8924, 'El destilador ectoplásmico')} con Mux Manascrambler.`,
+              'Entrega 1 Convertidor de arcanita delicado, 4 Esencias eternas superiores, 10 Aceites de escama de piedra y 1 Ceniza volcánica (Estepas Ardientes).',
+              'Caza de ectoplasma: usa el Destilador + Combustible de cohete goblin para recoger 12 ectoplasmas en Silithus, 12 en Cuna del Invierno y 12 en Tierras de la Peste del Este.',
+              'Consigue la fuente de energía en Tanaris, compra la Vara elemental vil a Vi\'el en Cuna del Invierno (40 oros) y entrega 40 oros extra para completar Justa compensación.'
+            ]
+          },
+          {
+            id: 'st3',
+            title: 'Etapa 3 · Botas, Piernas y Hombros (Carrera 45 min)',
+            reward: 'Mejora: Botas + Piernas + Hombros (Sin coste directo en oro)',
+            steps: [
+              `Busca a Anthion Harmon frente a la entrada de Stratholme (${whQuest(8945, 'En busca de Anthion')}).`,
+              '¡El reto clásico! Completa Stratholme No-muertos y derrota al Barón Osahendido en menos de 45 minutos para salvar a Ysida Harmon (no pierdas tiempo loteando basura).',
+              'Entrega a Anthion 3 Barras de hierro negro, 20 Cuero encantado, 3 Telas lunares y 4 Pellejos bastos curados.',
+              'Lleva el Estandarte incompleto a la Biblioteca de La Masacre, encántalo con 4 Runas oscuras y 8 Fragmentos luminosos grandes, y derrota a Theldren en la Arena de Profundidades de Roca Negra.'
+            ]
+          },
+          {
+            id: 'st4',
+            title: 'Etapa 4 · Cabeza y Pecho (Lord Valthalak)',
+            reward: 'Mejora: Cabeza + Pecho + Blandón de invocación permanente (~127g)',
+            steps: [
+              'Habla con el espíritu de Bodley en el balcón de Montaña Roca Negra (usando las gafas espectrales).',
+              'Los tres reyes de las llamas: derrota a Lord Incendius (BRD), Piromántico Brasael (UBRS) y al Duque de Cenizas (invocado en Silithus).',
+              'Compra el Blandón sagrado al Alba Argenta (~127g) y completa las misiones aleatorias de Bodley para invocar jefes secretos en Stratholme, Scholomance, La Masacre Este o LBRS y reunir el Amuleto de Lord Valthalak.',
+              'Entra en Cumbre de Roca Negra Superior, invoca y derrota a Lord Valthalak en la sala de la Bestia y entrega Lo mejor para el final en tu capital.'
+            ]
+          }
+        ],
+        mapPins: [
+          { id: 'capital', x: 350, y: 185, faction: 'neutral', region: 'Forjaz / Orgrimmar', coords: 'Sala del Trono / Fuerte Grommash', stage: 'Inicio y Entregas (Etapas 1–4)', npc: 'Deliana (Alianza) · Mokvar (Horda)', tip: 'Aquí inicias la cadena y entregas tus piezas de Tier 0 para elegir la versión de Equilibrio, Gato, Oso o Recuperación.' },
+          { id: 'winterspring', x: 132, y: 98, faction: 'alianza', region: 'Cuna del Invierno', coords: '[58, 78] · Garganta Susurroscuro', stage: 'Etapa 1 (Alianza) y Etapa 2 (Ambas)', npc: 'Vi\'el (Mercader en la cueva)', tip: 'Farmea 15 muestras de sangre (Alianza), 12 ectoplasmas de fantasmas y compra la Vara elemental vil a Vi\'el por 40 oros.' },
+          { id: 'tanaris', x: 145, y: 245, faction: 'neutral', region: 'Tanaris (Gadgetzan)', coords: '[52, 27]', stage: 'Etapa 2', npc: 'Mux Manascrambler', tip: 'Construye el Destilador ectoplásmico y las gafas para ver fantasmas (necesitas 1 Convertidor de arcanita y 10 Aceites de escama).' },
+          { id: 'silithus', x: 86, y: 248, faction: 'horda', region: 'Silithus', coords: 'Campamentos Crepusculares', stage: 'Etapa 1 (Horda), 2 y 4 (Ambas)', npc: 'Duque de Cenizas (Piedra de viento)', tip: '15 muestras de veneno (Horda), 12 ectoplasmas y la invocación del Duque de Cenizas para Los tres reyes de las llamas.' },
+          { id: 'dm', x: 96, y: 205, faction: 'neutral', region: 'Feralas (La Masacre)', coords: 'Biblioteca (Ala Norte/Oeste)', stage: 'Etapa 3 y 4', npc: 'Falrin Formaárbol', tip: 'Trae la Llave Creciente para encantar el Estandarte de provocación y (si te toca) invocar a Isalien en La Masacre Este.' },
+          { id: 'epl', x: 378, y: 102, faction: 'neutral', region: 'Tierras de la Peste (Stratholme)', coords: '[27, 11] · Entrada de Servicio', stage: 'Etapa 2, 3 y 4', npc: 'Anthion Harmon · Alba Argenta', tip: 'Carrera contrarreloj de 45 min al Barón Osahendido, 12 ectoplasmas y compra del Blandón sagrado (Alba Argenta Honorable).' },
+          { id: 'brm', x: 356, y: 222, faction: 'neutral', region: 'Montaña Roca Negra', coords: 'BRD · LBRS · UBRS', stage: 'Etapa 3 y 4', npc: 'Bodley (Espíritu en el balcón)', tip: 'Arena de BRD (Theldren), Lord Incendius, Piromántico Brasael y combate final contra Lord Valthalak en UBRS.' }
+        ],
+        setBonuses: [
+          { pieces: '2 piezas', desc: '+8 a todas las resistencias mágicas.' },
+          { pieces: '4 piezas', desc: 'Al lanzar hechizos, golpear cuerpo a cuerpo o recibir daño, probabilidad de restaurar 300 de maná, 40 de energía o 10 de ira.' },
+          { pieces: '6 piezas', desc: '+15 de daño y sanación con hechizos / +26 de poder de ataque.' },
+          { pieces: '8 piezas', desc: '+200 de armadura adicional.' }
+        ],
+        completedPieces: [
+          {
+            slot: 'Brazales', id: 22108, name: 'Brazales de Corazón Feral', rarity: 'Raro', stage: 'Etapa 1',
+            stats: {
+              equilibrio: '104 Arm. · +11 Int · +9 Agu · +12 Poder con hechizos',
+              gato: '104 Arm. · +12 Agi · +10 Fue · +9 Agu',
+              oso: '148 Arm. · +14 Agu · +8 Fue · +3 Defensa',
+              restauracion: '104 Arm. · +10 Int · +10 Esp · +22 Sanación'
+            }
+          },
+          {
+            slot: 'Cinturón', id: 22106, name: 'Cinturón de Corazón Feral', rarity: 'Raro', stage: 'Etapa 2',
+            stats: {
+              equilibrio: '132 Arm. · +15 Int · +12 Agu · +16 Poder con hechizos · +1% Golpe',
+              gato: '132 Arm. · +15 Agi · +12 Fue · +12 Agu · +1% Golpe',
+              oso: '195 Arm. · +18 Agu · +10 Agi · +10 Fue · +4 Defensa',
+              restauracion: '132 Arm. · +14 Int · +13 Esp · +29 Sanación · 4 MP5'
+            }
+          },
+          {
+            slot: 'Guantes', id: 22110, name: 'Guantes de Corazón Feral', rarity: 'Raro', stage: 'Etapa 2',
+            stats: {
+              equilibrio: '146 Arm. · +14 Int · +11 Agu · +18 Poder con hechizos · +1% Crítico',
+              gato: '146 Arm. · +12 Fue · +12 Agi · +12 Agu · +1% Crítico',
+              oso: '215 Arm. · +16 Agu · +12 Agi · +10 Fue · +4 Defensa',
+              restauracion: '146 Arm. · +14 Int · +12 Esp · +33 Sanación'
+            }
+          },
+          {
+            slot: 'Botas', id: 22107, name: 'Botas de Corazón Feral', rarity: 'Raro', stage: 'Etapa 3',
+            stats: {
+              equilibrio: '160 Arm. · +15 Int · +13 Agu · +16 Poder con hechizos',
+              gato: '160 Arm. · +16 Agi · +12 Fue · +12 Agu',
+              oso: '235 Arm. · +19 Agu · +11 Agi · +9 Fue · +4 Defensa',
+              restauracion: '160 Arm. · +14 Int · +14 Esp · +29 Sanación · 4 MP5'
+            }
+          },
+          {
+            slot: 'Piernas', id: 22111, name: 'Falda de Corazón Feral', rarity: 'Épico', stage: 'Etapa 3',
+            stats: {
+              equilibrio: '214 Arm. · +22 Int · +16 Agu · +27 Poder con hechizos · +1% Crítico',
+              gato: '214 Arm. · +22 Agi · +18 Fue · +16 Agu · +1% Crítico',
+              oso: '320 Arm. · +26 Agu · +15 Agi · +14 Fue · +5 Defensa',
+              restauracion: '214 Arm. · +20 Int · +18 Esp · +46 Sanación · 6 MP5'
+            }
+          },
+          {
+            slot: 'Hombros', id: 22112, name: 'Bufas de Corazón Feral', rarity: 'Épico', stage: 'Etapa 3',
+            stats: {
+              equilibrio: '188 Arm. · +17 Int · +14 Agu · +21 Poder con hechizos',
+              gato: '188 Arm. · +17 Agi · +14 Fue · +14 Agu · +1% Golpe',
+              oso: '280 Arm. · +22 Agu · +12 Agi · +12 Fue · +4 Defensa',
+              restauracion: '188 Arm. · +16 Int · +15 Esp · +37 Sanación · 5 MP5'
+            }
+          },
+          {
+            slot: 'Cabeza', id: 22109, name: 'Capucha de Corazón Feral', rarity: 'Épico', stage: 'Etapa 4',
+            stats: {
+              equilibrio: '202 Arm. · +21 Int · +16 Agu · +25 Poder con hechizos · +1% Crítico',
+              gato: '202 Arm. · +21 Agi · +17 Fue · +16 Agu · +1% Crítico',
+              oso: '310 Arm. · +25 Agu · +14 Agi · +13 Fue · +4 Defensa',
+              restauracion: '202 Arm. · +20 Int · +17 Esp · +44 Sanación · 5 MP5'
+            }
+          },
+          {
+            slot: 'Pecho', id: 22113, name: 'Jubón de Corazón Feral', rarity: 'Épico', stage: 'Etapa 4',
+            stats: {
+              equilibrio: '248 Arm. · +23 Int · +18 Agu · +29 Poder con hechizos · +1% Golpe',
+              gato: '248 Arm. · +23 Agi · +19 Fue · +18 Agu · +1% Golpe',
+              oso: '375 Arm. · +28 Agu · +16 Agi · +15 Fue · +6 Defensa',
+              restauracion: '248 Arm. · +22 Int · +19 Esp · +51 Sanación · 6 MP5'
+            }
+          }
+        ]
+      },
+      consumablesAndCaps: {
+        equilibrio: {
+          note: 'En WoW: Forever puedes beber pociones de maná, Runas oscuras y usar aceites de arma sin perder Forma de lechúcico lunar.',
+          caps: [
+            { title: 'Cap de Golpe (Hechizos)', value: '12% equipo', detail: 'El cap vs jefe nv. 63 es 16%; Alcance de la naturaleza (2/2) aporta +4%.' },
+            { title: 'Crítico objetivo', value: '22% – 26%', detail: 'Suma el +3% del aura de Forma de lechúcico y +20% de Eclipse en Cólera.' },
+            { title: 'Sostenibilidad Maná', value: 'Refracción + MP5', detail: 'Combina Refracción (50%), Pociones de maná a CD y Estimular al 40%.' }
+          ],
+          enchants: [
+            { slot: 'Cabeza / Piernas', enchant: 'Arcanum de Enfoque (+8 Poder con hechizos)', alt: 'Arcanum de Reflexión (+150 Maná)' },
+            { slot: 'Capa', enchant: 'Sutileza (-2% amenaza) o +5 Todas las resistencias', alt: '+70 Armadura' },
+            { slot: 'Pecho', enchant: '+4 Todas las estadísticas', alt: '+100 Maná' },
+            { slot: 'Muñecas', enchant: '+7 Intelecto', alt: '+4 MP5' },
+            { slot: 'Guantes', enchant: '+20 Poder de Naturaleza / Arcano (cuando disponible)', alt: 'Montar / +7 Agilidad temporal' },
+            { slot: 'Botas', enchant: 'Velocidad menor (movilidad en Cima Hyjal)', alt: '+7 Aguante' },
+            { slot: 'Arma', enchant: '+30 Poder con hechizos', alt: '+22 Intelecto (combates largos)' }
+          ],
+          consumables: [
+            { id: 'c_eq_flask', item: whItem(13512, 'Frasco de poder supremo'), role: 'Frasco (2h · persiste al morir)', note: '+150 Poder con hechizos para progresión en Cima Hyjal.' },
+            { id: 'c_eq_elixir', item: whItem(13454, 'Elixir de poder arcano superior'), role: 'Elixir de daño', note: '+35 Poder con hechizos durante 1 hora.' },
+            { id: 'c_eq_mageblood', item: whItem(20007, 'Poción de sangre de mago'), role: 'Elixir de maná', note: '+12 MP5 durante 1 hora.' },
+            { id: 'c_eq_oil', item: whItem(20749, 'Aceite de zahorí luminoso'), role: 'Aceite de arma', note: '+36 Poder con hechizos y +1% crítico (30 min).' },
+            { id: 'c_eq_food', item: whItem(13931, 'Sopa de aleta nocturna'), role: 'Comida', note: '+8 MP5 durante 10 min.' },
+            { id: 'c_eq_mana', item: whItem(13444, 'Poción de maná sublime'), role: 'Poción en combate', note: 'Usable sin salir de Lechúcico en WoW: Forever.' },
+            { id: 'c_eq_rune', item: whItem(20520, 'Runa oscura'), role: 'Maná extra (CD independiente)', note: 'No comparte enfriamiento con Poción de maná.' },
+            { id: 'c_eq_fire', item: whItem(13457, 'Poción de protección contra el Fuego superior'), role: 'Resistencia (Onyxia)', note: 'Aplica antes del pull en Guarida de Onyxia.' }
+          ]
+        },
+        gato: {
+          note: 'En WoW: Forever los encantamientos de arma y consumibles funcionan sin salir de Forma felina, y tu daño escala con el DPS del arma de asta o maza.',
+          caps: [
+            { title: 'Cap de Golpe (Melee)', value: '9% (vs Jefe)', detail: 'Prioridad absoluta para no fallar Triturar ni remates de 5 puntos.' },
+            { title: 'Conversión de Stats', value: '1 Fue = 2 PA', detail: '20 Agilidad ≈ 1% Crítico + 1 PA en Gato (potenciado por Corazón de lo Salvaje).' },
+            { title: 'Crítico objetivo', value: '30%+', detail: 'Dispara Frenesí sangriento (+1 punto de combo extra por crítico).' }
+          ],
+          enchants: [
+            { slot: 'Cabeza / Piernas', enchant: 'Arcanum de Voracidad (+8 Fuerza o +8 Agilidad)', alt: 'Arcanum de Rapidez (+1% celeridad)' },
+            { slot: 'Capa', enchant: '+3 Agilidad menor', alt: '+5 Todas las resistencias' },
+            { slot: 'Pecho', enchant: '+4 Todas las estadísticas', alt: '+3 Todas las estadísticas' },
+            { slot: 'Muñecas', enchant: '+9 Fuerza', alt: '+7 Fuerza' },
+            { slot: 'Guantes', enchant: '+7 Agilidad (o +7 Fuerza)', alt: '+1% Celeridad menor' },
+            { slot: 'Botas', enchant: '+7 Agilidad o Velocidad menor', alt: '+5 Agilidad' },
+            { slot: 'Arma (2M)', enchant: '+25 Agilidad (o +15 Agilidad)', alt: 'Contrapeso / +9 Daño (escala en Forever)' }
+          ],
+          consumables: [
+            { id: 'c_cat_mongoose', item: whItem(13452, 'Elixir de la mangosta'), role: 'Elixir principal', note: '+25 Agilidad y +2% Crítico durante 1 hora.' },
+            { id: 'c_cat_giants', item: whItem(9206, 'Elixir de gigantes'), role: 'Elixir de Fuerza', note: '+25 Fuerza (+50 PA base; sustituible por Juju de poder).' },
+            { id: 'c_cat_food', item: whItem(20452, 'Albondiguillas del desierto ahumadas'), role: 'Comida', note: '+20 Fuerza durante 15 min (alternativa: Calamar a la parrilla +10 Agi).' },
+            { id: 'c_cat_squid', item: whItem(13928, 'Calamar a la parrilla'), role: 'Comida alternativa', note: '+10 Agilidad durante 10 min.' },
+            { id: 'c_cat_mana', item: whItem(13444, 'Poción de maná sublime'), role: 'Combustible Poder cambiante', note: 'Recarga maná en Forma felina para encadenar Poder cambiante.' },
+            { id: 'c_cat_heal', item: whItem(13446, 'Poción de curación sublime'), role: 'Supervivencia', note: 'Usable sin salir de Forma felina.' },
+            { id: 'c_cat_fire', item: whItem(13457, 'Poción de protección contra el Fuego superior'), role: 'Resistencia (Onyxia)', note: 'Imprescindible para fases de aliento en Onyxia.' }
+          ]
+        },
+        oso: {
+          note: 'En WoW: Forever puedes beber Poción de piel de piedra superior y Pociones de curación sin salir de Forma de oso (adiós riesgo de golpe mortal al destransformarte).',
+          caps: [
+            { title: 'Cap de Armadura', value: '75% Mitigación', detail: '~17.265 armadura vs jefe nv. 63; prioriza armadura extra y Pellejo grueso.' },
+            { title: 'Cap de Golpe (Amenaza)', value: '6% – 9%', detail: 'Evita fallar Mordisco primigenio y Bramido al inicio del combate.' },
+            { title: 'Esquivar + Ira', value: 'Reacción natural 5/5', detail: 'Cada esquiva te da +5 de ira gratis; Agilidad te da esquivar, armadura y crítico.' }
+          ],
+          enchants: [
+            { slot: 'Cabeza / Piernas', enchant: 'Arcanum de Constitución (+100 Salud)', alt: 'Arcanum de Voracidad (+8 Agilidad)' },
+            { slot: 'Capa', enchant: '+70 Armadura superior', alt: '+5 Todas las resistencias' },
+            { slot: 'Pecho', enchant: '+100 Salud o +4 Todas las estadísticas', alt: '+3 Todas las estadísticas' },
+            { slot: 'Muñecas', enchant: '+9 Aguante', alt: '+9 Fuerza (amenaza)' },
+            { slot: 'Guantes', enchant: '+7 Agilidad (o +2% Amenaza)', alt: '+7 Fuerza' },
+            { slot: 'Botas', enchant: '+7 Aguante o Velocidad menor', alt: '+7 Agilidad' },
+            { slot: 'Arma (2M)', enchant: '+25 Agilidad', alt: 'Contrapeso / Amenaza' }
+          ],
+          consumables: [
+            { id: 'c_bear_flask', item: whItem(13510, 'Frasco de los titanes'), role: 'Frasco de Tanque (2h)', note: '+1200 Salud máxima para jefes duros de Cima Hyjal y Onyxia.' },
+            { id: 'c_bear_stone', item: whItem(13455, 'Poción de piel de piedra superior'), role: 'Poción en combate', note: '+2000 Armadura durante 2 min (usable en Forma de oso en Forever).' },
+            { id: 'c_bear_mongoose', item: whItem(13452, 'Elixir de la mangosta'), role: 'Elixir mitigación/amenaza', note: '+25 Agilidad (armadura + esquivar) y +2% Crítico.' },
+            { id: 'c_bear_fort', item: whItem(3825, 'Elixir de fortaleza'), role: 'Elixir de Salud', note: '+120 Salud durante 1 hora.' },
+            { id: 'c_bear_food', item: whItem(20452, 'Albondiguillas del desierto ahumadas'), role: 'Comida amenaza', note: '+20 Fuerza (o comida de +12 Aguante para supervivencia pura).' },
+            { id: 'c_bear_heal', item: whItem(13446, 'Poción de curación sublime'), role: 'Emergencia', note: 'Úsala en Oso sin perder tu multiplicador de armadura.' },
+            { id: 'c_bear_fire', item: whItem(13457, 'Poción de protección contra el Fuego superior'), role: 'Resistencia (Onyxia)', note: 'Pre-potea antes de entrar a tanquear a Onyxia.' }
+          ]
+        },
+        restauracion: {
+          note: 'Con Florecer (escala con 100% de tu Espíritu) y Crecimiento salvaje, equilibrar Poder de sanación con Espíritu/MP5 marca la diferencia en combates largos de 20 jugadores.',
+          caps: [
+            { title: 'Poder de Sanación', value: '550 – 750+ Pre-BiS', detail: 'Permite usar rangos medios de Toque de sanación con máxima eficiencia de maná.' },
+            { title: 'Espíritu (Florecer)', value: 'Espíritu vivo 3/3', detail: 'Refracción (50% regen en casteo) + explosión final de Florecer al expirar HoTs.' },
+            { title: 'Objetivo MP5', value: '45 – 70 MP5', detail: 'Sumando equipo, Aceite de maná luminoso, Sangre de mago y Sopa de aleta.' }
+          ],
+          enchants: [
+            { slot: 'Cabeza / Piernas', enchant: 'Arcanum de Reflexión (+150 Maná)', alt: 'Encantamiento de sanación de fase' },
+            { slot: 'Capa', enchant: 'Sutileza (-2% amenaza) o +5 Todas las resistencias', alt: '+70 Armadura' },
+            { slot: 'Pecho', enchant: '+100 Maná o +4 Todas las estadísticas', alt: '+3 Todas las estadísticas' },
+            { slot: 'Muñecas', enchant: '+24 Poder de sanación', alt: '+4 MP5 / +9 Espíritu' },
+            { slot: 'Guantes', enchant: '+30 Poder de sanación (cuando disponible)', alt: '+7 Aguante / +5 Espíritu' },
+            { slot: 'Botas', enchant: 'Velocidad menor (posicionamiento)', alt: '+5 Espíritu / +7 Aguante' },
+            { slot: 'Arma', enchant: '+55 Poder de sanación', alt: '+20 Espíritu (sinergia Florecer)' }
+          ],
+          consumables: [
+            { id: 'c_heal_flask', item: whItem(13511, 'Frasco de sabiduría destilada'), role: 'Frasco (2h)', note: '+2000 Maná máximo para progresión de Cima Hyjal.' },
+            { id: 'c_heal_mageblood', item: whItem(20007, 'Poción de sangre de mago'), role: 'Elixir MP5', note: '+12 MP5 durante 1 hora.' },
+            { id: 'c_heal_oil', item: whItem(20748, 'Aceite de maná luminoso'), role: 'Aceite de arma', note: '+12 MP5 y +25 Poder de sanación (30 min).' },
+            { id: 'c_heal_food', item: whItem(13931, 'Sopa de aleta nocturna'), role: 'Comida', note: '+8 MP5 durante 10 min.' },
+            { id: 'c_heal_mana', item: whItem(13444, 'Poción de maná sublime'), role: 'Poción en combate', note: 'Úsala temprano (al 65% de maná) para sacar varios usos por jefe.' },
+            { id: 'c_heal_rune', item: whItem(20520, 'Runa oscura'), role: 'Maná extra', note: 'CD independiente de pociones: llévalas siempre a raids.' },
+            { id: 'c_heal_fire', item: whItem(13457, 'Poción de protección contra el Fuego superior'), role: 'Resistencia (Onyxia)', note: 'Salva tu vida en Fase 2 de Guarida de Onyxia.' }
+          ]
+        }
+      },
+      attunements: [
+        {
+          id: 'barrow_deeps',
+          raid: 'Profundidades de los Túmulos (10j · 8 jefes)',
+          phase: 'Disponible 9 dic · WoW: Forever',
+          faction: 'neutral',
+          minLevel: 60,
+          questHtml: '<span class="text-emerald-300 font-semibold">Sin cadena obligatoria (Acceso directo)</span>',
+          startNpc: 'Entradas en Monte Hyjal [70, 62], Cuna del Invierno y Bastión Fauceoscura (Azshara)',
+          steps: [
+            'No requiere misión de armonización previa: basta con llegar a nivel 60 y viajar a cualquiera de sus 3 entradas.',
+            'Desbloquea la ruta de vuelo de Monte Hyjal entrando desde el sur de Cuna del Invierno (Garganta Susurroscuro).',
+            'Opcional: consigue el Broche de los Celadores para abrir la sección secreta de la Prisión Vord\'anaar dentro de la banda.'
+          ]
+        },
+        {
+          id: 'hyjal_summit',
+          raid: 'Cima Hyjal (20j · 13 jefes)',
+          phase: 'Disponible 9 dic · WoW: Forever',
+          faction: 'neutral',
+          minLevel: 60,
+          questHtml: '<span class="text-emerald-300 font-semibold">Sin cadena obligatoria (Acceso directo)</span>',
+          startNpc: 'Portal en la Cima de la Eternidad junto a Nordrassil [85, 33]',
+          steps: [
+            'No requiere cadena de acceso: reúne un grupo fijo de 20 jugadores (dificultad fija, sin modo flexible).',
+            'Sube reputación con Guardianes de Hyjal hasta Venerado para comprar la Vaina de semilla estimulante y equipar 2 piezas de tier fabricadas.',
+            'Tras derrotar al guardián inicial (Bandalar), el grupo elige el orden de las 3 rutas hacia El Rey Salvaje.'
+          ]
+        },
+        {
+          id: 'ony_ali',
+          raid: 'Guarida de Onyxia (40j · 1 jefe)',
+          phase: 'Disponible 9 dic · Requiere Amuleto',
+          faction: 'alianza',
+          minLevel: 55,
+          questHtml: whQuest(4182, 'Amenaza de dragante'),
+          startNpc: 'Helendis Cuernoarroyo (Las Estepas Ardientes [85, 69])',
+          steps: [
+            'Completa la cadena inicial en Las Estepas Ardientes, Villa del Lago y el Castillo de Ventormenta.',
+            'Entra en Profundidades de Roca Negra, rescata al Mariscal Windsor y recupera las pruebas de la conspiración.',
+            'Escolta al Mariscal Windsor por Ventormenta y derrota al General Drakkisath en UBRS para obtener el Amuleto de Pirodraco (llévalo en la bolsa).'
+          ]
+        },
+        {
+          id: 'ony_horda',
+          raid: 'Guarida de Onyxia (40j · 1 jefe)',
+          phase: 'Disponible 9 dic · Requiere Amuleto',
+          faction: 'horda',
+          minLevel: 55,
+          questHtml: whQuest(4903, 'La orden del Señor de la Guerra'),
+          startNpc: 'Señor de la Guerra Goretooth (Kargath, Tierras Inhóspitas [5, 47])',
+          steps: [
+            'Inicia la cadena en Kargath y derrota a los 3 jefes de Cumbre de Roca Negra Inferior.',
+            'Habla con Thrall en Orgrimmar y busca a Rexxar patrullando entre Desolace y Feralas.',
+            'Consigue ojos de dragón y derrota al General Drakkisath en UBRS para recibir el Amuleto de Pirodraco (llévalo en la bolsa).'
+          ]
+        },
+        {
+          id: 'mc',
+          raid: 'Núcleo de Magma (40j · Fase posterior)',
+          phase: 'Próxima fase · Preparación clásica',
+          faction: 'neutral',
+          minLevel: 55,
+          questHtml: whQuest(7848, 'Armonización con el Núcleo'),
+          startNpc: 'Lothos Levantagrietas (Montaña Roca Negra)',
+          steps: [
+            'Acepta la misión junto a la entrada de Profundidades de Roca Negra.',
+            'Entra en Profundidades de Roca Negra y recoge un Fragmento del Núcleo junto al portal de Núcleo de Magma.',
+            'Regresa con Lothos para desbloquear el teletransporte directo cuando abra la fase.'
+          ]
+        },
+        {
+          id: 'bwl',
+          raid: 'Guarida de Alanegra (40j · Fase posterior)',
+          phase: 'Próxima fase · Preparación clásica',
+          faction: 'neutral',
+          minLevel: 55,
+          questHtml: whQuest(7761, 'La orden de Puño Negro'),
+          startNpc: 'Intendente de Escudo de Hierro (Pasillo de Cumbre de Roca Negra)',
+          steps: [
+            'Derrota al Intendente en el pasillo derecho antes de la entrada de Cumbre de Roca Negra y recoge la Orden de Puño Negro.',
+            'Entra en Cumbre de Roca Negra Superior y derrota al General Drakkisath.',
+            'Toca el Orbe de Orden detrás de Drakkisath para quedar armonizado para la fase de Alanegra.'
+          ]
+        }
+      ],
+      raidMapPins: [
+        { id: 'hyjal', x: 118, y: 114, name: 'Monte Hyjal (Cima Hyjal 20j & Túmulos 10j)', faction: 'neutral', coords: 'Cima [85, 33] · Túmulos [70, 62]', attune: 'Sin cadena obligatoria', status: 'Abre el 9 de diciembre', desc: 'Corazón del endgame inicial de WoW: Forever. Se accede desde el sur de Cuna del Invierno por Garganta Susurroscuro. Aquí están las dos bandas nuevas de 10 y 20 jugadores.' },
+        { id: 'azshara', x: 152, y: 146, name: 'Bastión Fauceoscura (Azshara)', faction: 'neutral', coords: 'Entrada alternativa Túmulos', attune: 'Acceso directo', status: 'Mazmorra 55–60 + Acceso', desc: 'Una de las tres entradas directas hacia Profundidades de los Túmulos (10j), además de ser mazmorra clave de nivel 60 para equiparte.' },
+        { id: 'onyxia', x: 138, y: 202, name: 'Guarida de Onyxia (Marjal Revolcafango)', faction: 'neutral', coords: '[52, 76] · Ciénaga de los Dragones', attune: 'Requiere Amuleto de Pirodraco', status: 'Abre el 9 de diciembre (40j)', desc: 'Todos los miembros de la banda de 40 deben llevar el Amuleto de Pirodraco en sus bolsas. Lleva resistencia al fuego o Frasco de resistencia cromática.' },
+        { id: 'brm_raid', x: 356, y: 222, name: 'Montaña Roca Negra (BRD · UBRS · MC · BWL)', faction: 'neutral', coords: 'Entre Estepas Ardientes y Garganta de Fuego', attune: 'Onyxia (pasos) · MC · BWL', status: 'Centro neurálgico de accesos', desc: 'Aquí rescatas al Mariscal Windsor (Alianza), derrotas a Drakkisath para el Amuleto de Pirodraco y completas las armonizaciones clásicas de Núcleo de Magma y Alanegra.' },
+        { id: 'stormwind', x: 326, y: 238, name: 'Ventormenta y Estepas Ardientes (Alianza)', faction: 'alianza', coords: 'Estepas [85, 69] · Castillo de Ventormenta', attune: 'Cadena Onyxia Alianza', status: 'Inicio cadena Alianza', desc: 'Helendis Cuernoarroyo inicia Amenaza de dragante en Estepas Ardientes y culmina con el famoso evento de escolta del Mariscal Windsor en Ventormenta.' },
+        { id: 'kargath', x: 374, y: 202, name: 'Kargath y Desolace (Horda)', faction: 'horda', coords: 'Tierras Inhóspitas [5, 47] · Rexxar', attune: 'Cadena Onyxia Horda', status: 'Inicio cadena Horda', desc: 'El Señor de la Guerra Goretooth en Kargath inicia la cadena de Onyxia de la Horda, que te enviará a LBRS, Orgrimmar y tras los pasos de Rexxar en Desolace/Feralas.' }
+      ],
+      endgame60: [
+        {
+          id: 'dia1',
+          phase: 'Día 1 al Nivel 60',
+          tasks: [
+            'Aprende tus rangos máximos en Claro de la Luna y desbloquea la ruta de vuelo de Monte Hyjal (desde Garganta Susurroscuro).',
+            'Inicia la reputación con Guardianes de Hyjal y las misiones de Bastión Fauceoscura (Azshara).',
+            'Comienza la cadena de acceso a Guarida de Onyxia (Amuleto de Pirodraco) y acepta Una propuesta seria (Tier 0.5).'
+          ]
+        },
+        {
+          id: 'semana1',
+          phase: 'Primera Semana',
+          tasks: [
+            'Entra a Profundidades de los Túmulos (10j, acceso directo) y farmea tu Pre-BiS / Tier 0 en Stratholme, Scholomance, La Masacre y UBRS.',
+            'Avanza las Etapas 1–3 de Vestiduras de Corazón Feral (Tier 0.5) eligiendo la versión de tu especialización.',
+            'Sube tus profesiones principales a 300/300 y aplica encantamientos básicos en arma, pecho y botas.'
+          ]
+        },
+        {
+          id: 'raidprep',
+          phase: 'Preparación de Raid (Hyjal 20j y Onyxia)',
+          tasks: [
+            'Alcanza Venerado con Guardianes de Hyjal para desbloquear la Vaina de semilla estimulante y equipo fabricado.',
+            'Prepara consumibles usables en forma: Pociones de maná/curación, Elixires de Mangosta o Poder Arcano y resistencia al fuego para Onyxia.',
+            'Ahorra oro para tu montura épica (100%) y prepara equipo secundario (Oso si vas Gato, o Recuperación si vas Equilibrio).'
+          ]
+        }
+      ]
+    };
+
+    function renderAzerothMapSvg(pins, activeId, clickFnName, options = {}) {
+      const factionColors = { alianza: '#3b82f6', horda: '#ef4444', neutral: '#facc15' };
+
+      let routesSvg = '';
+      if (options.sequentialRoute && pins.length > 1) {
+        const pts = pins.map(p => `${p.x},${p.y}`).join(' ');
+        routesSvg = `<polyline points="${pts}" fill="none" stroke="rgba(250, 204, 21, 0.55)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round" class="map-route-line" />`;
+      } else if (Array.isArray(options.routes)) {
+        const byId = Object.fromEntries(pins.map(p => [p.id, p]));
+        routesSvg = options.routes.map(r => {
+          const from = byId[r.from];
+          const to = byId[r.to];
+          if (!from || !to) return '';
+          const stroke = r.color || 'rgba(148, 163, 184, 0.55)';
+          return `<line x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" stroke="${stroke}" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" class="map-route-line" />`;
+        }).join('');
+      }
+
+      const pinsSvg = pins.map((pin, idx) => {
+        const isActive = pin.id === activeId;
+        const label = pin.region || (pin.name ? pin.name.split(' (')[0] : '');
+        const fColor = factionColors[pin.faction] || factionColors.neutral;
+        const textFill = pin.faction === 'neutral' || !pin.faction ? '#060b0f' : '#ffffff';
+        return `
+          <g class="map-pin ${isActive ? 'active-pin' : ''}" onclick="${clickFnName}('${pin.id}')" role="button" tabindex="0">
+            ${isActive ? `<circle cx="${pin.x}" cy="${pin.y}" r="13" fill="none" stroke="${fColor}" stroke-width="2" class="pin-pulse" />` : ''}
+            <circle cx="${pin.x}" cy="${pin.y}" r="${isActive ? 8.5 : 6.5}" fill="${fColor}" stroke="${isActive ? '#ffffff' : '#060b0f'}" stroke-width="${isActive ? 2.2 : 1.8}" />
+            <text x="${pin.x}" y="${pin.y + 3}" text-anchor="middle" font-size="8" font-weight="800" fill="${textFill}">${idx + 1}</text>
+            <title>${label}</title>
+          </g>`;
+      }).join('');
+
+      return `
+        <div class="relative rounded-xl overflow-hidden border border-slate-700/60 bg-[#050b10]">
+          <svg viewBox="0 0 480 310" class="w-full h-auto block select-none" aria-label="Mapa interactivo de Azeroth">
+            <defs>
+              <radialGradient id="oceanGlow" cx="50%" cy="50%" r="65%">
+                <stop offset="0%" stop-color="#0e2233" />
+                <stop offset="100%" stop-color="#04090e" />
+              </radialGradient>
+              <linearGradient id="landGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1b312d" />
+                <stop offset="55%" stop-color="#17282c" />
+                <stop offset="100%" stop-color="#22231c" />
+              </linearGradient>
+            </defs>
+            <rect width="480" height="310" fill="url(#oceanGlow)" />
+            <g stroke="rgba(148,163,184,0.08)" stroke-width="1">
+              <line x1="0" y1="77" x2="480" y2="77" />
+              <line x1="0" y1="155" x2="480" y2="155" />
+              <line x1="0" y1="232" x2="480" y2="232" />
+              <line x1="120" y1="0" x2="120" y2="310" />
+              <line x1="240" y1="0" x2="240" y2="310" />
+              <line x1="360" y1="0" x2="360" y2="310" />
+            </g>
+            <circle cx="240" cy="155" r="24" fill="none" stroke="rgba(96,165,250,0.18)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <circle cx="240" cy="155" r="12" fill="none" stroke="rgba(96,165,250,0.28)" stroke-width="1.5" />
+            <text x="240" y="192" text-anchor="middle" font-size="8" fill="#64748b" letter-spacing="2">LA VORÁGINE</text>
+            <path d="M98,48 L138,54 L158,86 L170,126 L160,164 L172,202 L156,246 L124,274 L86,268 L68,236 L74,190 L64,148 L76,94 Z"
+              fill="url(#landGrad)" stroke="rgba(148,163,184,0.32)" stroke-width="1.5" />
+            <text x="115" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8" letter-spacing="2">KALIMDOR</text>
+            <path d="M324,52 L374,56 L402,92 L396,134 L412,174 L394,216 L382,256 L354,282 L322,262 L306,222 L318,182 L304,136 L312,88 Z"
+              fill="url(#landGrad)" stroke="rgba(148,163,184,0.32)" stroke-width="1.5" />
+            <text x="356" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8" letter-spacing="2">REINOS DEL ESTE</text>
+            ${routesSvg}
+            ${pinsSvg}
+          </svg>
+          <div class="px-3 py-1.5 bg-slate-950/80 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block"></span> Alianza</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span> Horda</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Neutral / Ambas</span>
+              ${(options.sequentialRoute || (options.routes && options.routes.length)) ? '<span class="text-slate-500">┄ Ruta</span>' : ''}
+            </div>
+            <span class="text-amber-300 font-semibold">${pins.length} ubicaciones</span>
+          </div>
+        </div>`;
+    }
+
+    function renderTier05Section() {
+      const t05 = DATA.tier05;
+      const activePin = t05.mapPins.find(p => p.id === STATE.activeT05Pin) || t05.mapPins[0];
+      const spec = STATE.spec;
+      const specName = SPEC_META[spec].name;
+
+      const allCheckIds = [
+        ...t05.requirements.map(r => r.id),
+        ...t05.shoppingList.map(m => m.id),
+        ...t05.stages.flatMap(st => st.steps.map((_, idx) => `t05_${st.id}_${idx}`))
+      ];
+      const doneCount = allCheckIds.filter(id => STATE.progress[id]).length;
+      const pct = allCheckIds.length ? Math.round((doneCount / allCheckIds.length) * 100) : 0;
+
+      const upgradedCount = t05.completedPieces.filter(p => STATE.progress[`t05_piece_${p.slot}`]).length;
+      const upgradedPct = Math.round((upgradedCount / t05.completedPieces.length) * 100);
+
+      const totalFixedGold = t05.goldDeliveries.reduce((sum, g) => sum + g.amount, 0);
+      const paidGold = t05.goldDeliveries.reduce((sum, g) => sum + (STATE.progress[g.checkId] ? g.amount : 0), 0);
+      const remainingGold = Math.max(0, totalFixedGold - paidGold);
+      const goldPct = totalFixedGold ? Math.round((paidGold / totalFixedGold) * 100) : 0;
+
+      return `
+        <section id="tier05" class="scroll-mt-24 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-700/40">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-amber-300">8b. Guía Completa Tier 0.5 · Vestiduras de Corazón Feral</h2>
+              <p class="text-xs text-slate-400 mt-0.5 compact-hide">Cadena completa paso a paso con lista de materiales, piezas Tier 0 base y mapa de ruta.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold text-amber-300">${doneCount}/${allCheckIds.length} (${pct}%)</span>
+              <div class="w-36 h-2.5 bg-slate-900 border border-slate-700 rounded-full overflow-hidden">
+                <div class="h-full bg-amber-400 transition-all duration-300" style="width:${pct}%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card compact-hide rounded-2xl p-4 border-l-4 border-l-amber-400 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <strong class="text-amber-300">Novedad en WoW: Forever:</strong> ${t05.summary}
+          </div>
+          <div class="glass-card rounded-2xl p-4 border border-amber-400/35 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-lg">🪙</span>
+                <h3 class="font-display text-sm sm:text-base font-bold text-amber-300">Calculadora de Oro Fijo Restante (Entregas a NPCs)</h3>
+              </div>
+              <p class="text-xs text-slate-400">Se descuenta automáticamente al marcar las entregas en las etapas y la compra del Blandón sagrado (materiales de subasta aparte).</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${t05.goldDeliveries.map(g => {
+                  const isPaid = !!STATE.progress[g.checkId];
+                  return `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
+                    isPaid ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40 line-through' : 'bg-slate-900/80 text-amber-200 border-amber-500/30'
+                  }">${g.label}: ${g.amount}g</span>`;
+                }).join('')}
+              </div>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-700/70 rounded-xl px-4 py-3 min-w-[210px] space-y-1.5 shrink-0">
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Pendiente:</span>
+                <span class="font-mono text-xl font-extrabold ${remainingGold === 0 ? 'text-emerald-400' : 'text-amber-300'}">${remainingGold}g <span class="text-xs text-slate-500 font-normal">/ ${totalFixedGold}g</span></span>
+              </div>
+              <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                <div class="h-full bg-emerald-400 transition-all duration-300" style="width:${goldPct}%"></div>
+              </div>
+              <p class="text-[11px] text-slate-400 text-right">${paidGold}g cubiertos (${goldPct}%)</p>
+            </div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div class="lg:col-span-7">
+              ${renderAzerothMapSvg(t05.mapPins, activePin.id, 'setT05Pin', { sequentialRoute: true })}
+            </div>
+            <div class="lg:col-span-5 space-y-3">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35">${activePin.stage}</span>
+              <h3 class="font-display text-lg font-bold accent-2-text">${activePin.region}</h3>
+              <div class="text-xs space-y-1 bg-slate-900/75 border border-slate-700/60 rounded-xl p-3">
+                <p><span class="text-slate-400">Coordenadas / Zona:</span> <span class="text-slate-100 font-semibold">${activePin.coords}</span></p>
+                <p><span class="text-slate-400">NPC clave:</span> <span class="text-emerald-300 font-semibold">${activePin.npc}</span></p>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${activePin.tip}</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${t05.mapPins.map(p => `
+                  <button onclick="setT05Pin('${p.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+                    p.id === activePin.id ? 'bg-amber-400 text-slate-950 border-transparent' : 'bg-slate-900/80 text-slate-300 border-slate-700 hover:border-slate-500'
+                  }">${p.region.split(' (')[0]}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 glass-card rounded-2xl p-5 space-y-3">
+              <h3 class="font-display text-base font-bold text-amber-300">Requisitos previos</h3>
+              <div class="divide-y divide-slate-700/40">
+                ${t05.requirements.filter(matchSearch).map(r => {
+                  const done = !!STATE.progress[r.id];
+                  return `
+                    <label class="flex items-start gap-2.5 py-2 cursor-pointer text-xs sm:text-sm ${done ? 'line-through text-slate-500' : 'text-slate-200'}">
+                      <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleCheck('${r.id}', 'tier05')" class="mt-0.5 w-4 h-4 accent-amber-400 shrink-0" />
+                      <span>${r.text}</span>
+                    </label>`;
+                }).join('')}
+              </div>
+            </div>
+            <div class="lg:col-span-7 glass-card rounded-2xl p-5 overflow-x-auto">
+              <h3 class="font-display text-base font-bold text-amber-300 mb-3">Las 8 piezas Tier 0 base (Corazón Salvaje)</h3>
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-700/60 text-slate-400 uppercase">
+                    <th class="py-2 pr-2">Ranura</th>
+                    <th class="py-2 pr-2">Pieza Tier 0</th>
+                    <th class="py-2 pr-2">Tipo</th>
+                    <th class="py-2">Dónde cae</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-700/40">
+                  ${t05.tier0Pieces.filter(matchSearch).map(p => `
+                    <tr>
+                      <td class="py-2 pr-2 font-bold text-slate-200 whitespace-nowrap">${p.slot}</td>
+                      <td class="py-2 pr-2">${p.item}</td>
+                      <td class="py-2 pr-2 text-amber-300 whitespace-nowrap">${p.bind}</td>
+                      <td class="py-2 text-slate-400">${p.source}</td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <h3 class="font-display text-base font-bold text-amber-300 mb-3">Lista de la compra completa (Materiales y consumibles)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 divide-y md:divide-y-0 divide-slate-700/40">
+              ${t05.shoppingList.filter(matchSearch).map(m => {
+                const done = !!STATE.progress[m.id];
+                return `
+                  <label class="flex items-start gap-2.5 py-2 border-b border-slate-700/35 cursor-pointer text-xs ${done ? 'line-through text-slate-500' : 'text-slate-200'}">
+                    <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleCheck('${m.id}', 'tier05')" class="mt-0.5 w-4 h-4 accent-amber-400 shrink-0" />
+                    <div class="space-y-0.5">
+                      <div><strong class="text-amber-300">${m.qty}</strong> ${m.name} <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 ml-1">${m.stage}</span></div>
+                      <p class="text-[11px] text-slate-400">${m.note}</p>
+                    </div>
+                  </label>`;
+              }).join('')}
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${t05.stages.filter(matchSearch).map(st => `
+              <div class="glass-card rounded-2xl p-5">
+                <h3 class="font-display text-base font-bold text-amber-300">${st.title}</h3>
+                <p class="text-xs text-emerald-300 font-semibold mt-0.5 mb-3">${st.reward}</p>
+                <div class="divide-y divide-slate-700/40">
+                  ${st.steps.map((step, idx) => {
+                    const id = `t05_${st.id}_${idx}`;
+                    const done = !!STATE.progress[id];
+                    return `
+                      <label class="flex items-start gap-2.5 py-2 cursor-pointer text-xs sm:text-sm ${done ? 'line-through text-slate-500' : 'text-slate-200'}">
+                        <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleCheck('${id}', 'tier05')" class="mt-0.5 w-4 h-4 accent-amber-400 shrink-0" />
+                        <span>${idx + 1}. ${step}</span>
+                      </label>`;
+                  }).join('')}
+                </div>
+              </div>`).join('')}
+          </div>
+          <div class="glass-card rounded-2xl p-5 space-y-4 border border-purple-500/35">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-display text-base sm:text-lg font-bold text-purple-300">Recompensa Final · Set Tier 0.5 Completado (${specName})</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Pasa el ratón sobre cada pieza para abrir el tooltip base de Wowhead; la columna de stats refleja la versión especializada de WoW: Forever.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-bold text-purple-300">${upgradedCount}/8 piezas (${upgradedPct}%)</span>
+                <div class="w-32 h-2.5 bg-slate-900 border border-slate-700 rounded-full overflow-hidden">
+                  <div class="h-full bg-purple-400 transition-all duration-300" style="width:${upgradedPct}%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              ${t05.setBonuses.map(b => `
+                <div class="rounded-xl bg-slate-900/80 border border-purple-500/25 p-3">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-purple-300">${b.pieces}</span>
+                  <p class="text-xs text-slate-200 mt-1 leading-snug">${b.desc}</p>
+                </div>`).join('')}
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead>
+                  <tr class="bg-slate-900/80 border-b border-slate-700/60 text-slate-300 uppercase text-[11px]">
+                    <th class="p-2.5 w-10">✓</th>
+                    <th class="p-2.5">Ranura</th>
+                    <th class="p-2.5">Pieza Tier 0.5 (Wowhead)</th>
+                    <th class="p-2.5">Rareza / Etapa</th>
+                    <th class="p-2.5 text-amber-300">Stats WoW: Forever (${specName})</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-700/40">
+                  ${t05.completedPieces.filter(matchSearch).map(p => {
+                    const id = `t05_piece_${p.slot}`;
+                    const checked = !!STATE.progress[id];
+                    const rarityBadge = p.rarity === 'Épico'
+                      ? 'bg-purple-500/20 text-purple-300 border-purple-500/40'
+                      : 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+                    return `
+                      <tr class="${checked ? 'checked-row' : 'hover:bg-white/5'} transition">
+                        <td class="p-2.5"><input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${id}', 'tier05')" class="w-4 h-4 accent-purple-400 cursor-pointer" /></td>
+                        <td class="p-2.5 font-bold text-slate-200 whitespace-nowrap">${p.slot}</td>
+                        <td class="p-2.5 whitespace-nowrap">${whItem(p.id, p.name)}</td>
+                        <td class="p-2.5 whitespace-nowrap">
+                          <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${rarityBadge}">${p.rarity}</span>
+                          <span class="text-[11px] text-slate-400 ml-1">${p.stage}</span>
+                        </td>
+                        <td class="p-2.5 text-xs text-slate-200">${p.stats[spec]}</td>
+                      </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderConsumablesSection() {
+      const spec = STATE.spec;
+      const specName = SPEC_META[spec].name;
+      const pack = DATA.consumablesAndCaps[spec];
+      if (!pack) return '';
+
+      const caps = pack.caps.filter(matchSearch);
+      const enchants = pack.enchants.filter(matchSearch);
+      const consumables = pack.consumables.filter(matchSearch);
+      if (STATE.search && !caps.length && !enchants.length && !consumables.length) return '';
+
+      const doneBag = consumables.filter(c => STATE.progress[c.id]).length;
+      const bagPct = consumables.length ? Math.round((doneBag / consumables.length) * 100) : 0;
+
+      return `
+        <section id="consumibles" class="scroll-mt-24 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-700/40">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-emerald-300">8c. Encantamientos, Consumibles y Caps (Nv. 60) · ${specName}</h2>
+              <p class="text-xs text-slate-400 mt-0.5 compact-hide">Preparación óptima para Profundidades de los Túmulos (10j), Cima Hyjal (20j) y Guarida de Onyxia (40j).</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold text-emerald-300">Bolsa Raid: ${doneBag}/${consumables.length} (${bagPct}%)</span>
+              <div class="w-32 h-2.5 bg-slate-900 border border-slate-700 rounded-full overflow-hidden">
+                <div class="h-full bg-emerald-400 transition-all duration-300" style="width:${bagPct}%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card compact-hide rounded-2xl p-4 border-l-4 border-l-emerald-400 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <strong class="text-emerald-300">Ventaja en WoW: Forever:</strong> ${pack.note}
+          </div>
+          ${caps.length ? `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${caps.map(c => `
+              <div class="glass-card rounded-2xl p-4 space-y-1.5">
+                <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">${c.title}</span>
+                <p class="font-display text-lg sm:text-xl font-extrabold accent-2-text">${c.value}</p>
+                <p class="text-xs text-slate-300 leading-relaxed">${c.detail}</p>
+              </div>`).join('')}
+          </div>` : ''}
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            ${enchants.length ? `
+            <div class="lg:col-span-6 glass-card rounded-2xl p-5 overflow-x-auto">
+              <h3 class="font-display text-base font-bold accent-2-text mb-3">Encantamientos recomendados (${specName})</h3>
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-700/60 text-slate-400 uppercase">
+                    <th class="py-2 pr-2">Ranura</th>
+                    <th class="py-2 pr-2 text-emerald-300">Óptimo (BiS)</th>
+                    <th class="py-2 text-slate-400">Económico</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-700/40">
+                  ${enchants.map(e => `
+                    <tr>
+                      <td class="py-2 pr-2 font-bold text-slate-200 whitespace-nowrap">${e.slot}</td>
+                      <td class="py-2 pr-2 text-slate-100">${e.enchant}</td>
+                      <td class="py-2 text-slate-400">${e.alt}</td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>` : ''}
+            ${consumables.length ? `
+            <div class="lg:col-span-6 glass-card rounded-2xl p-5">
+              <h3 class="font-display text-base font-bold text-emerald-300 mb-3">Checklist de Consumibles para Noche de Raid</h3>
+              <div class="divide-y divide-slate-700/40">
+                ${consumables.map(c => {
+                  const checked = !!STATE.progress[c.id];
+                  return `
+                    <label class="flex items-start gap-2.5 py-2 cursor-pointer text-xs ${checked ? 'line-through text-slate-500' : 'text-slate-200'}">
+                      <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${c.id}', 'consumibles')" class="mt-0.5 w-4 h-4 accent-emerald-400 shrink-0" />
+                      <div class="space-y-0.5">
+                        <div class="flex items-center gap-2 flex-wrap">
+                          <span>${c.item}</span>
+                          <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-semibold">${c.role}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400">${c.note}</p>
+                      </div>
+                    </label>`;
+                }).join('')}
+              </div>
+            </div>` : ''}
+          </div>
+        </section>`;
+    }
+
+    function saveBuilds() {
+      localStorage.setItem('druid_v3_builds', JSON.stringify(STATE.customBuilds));
+    }
+
+    function getActiveBuild() {
+      if (!STATE.customBuilds[STATE.spec]) {
+        STATE.customBuilds[STATE.spec] = { ...SPEC_BUILDS[STATE.spec].points };
+      }
+      return STATE.customBuilds[STATE.spec];
+    }
+
+    function encodeBuildToHash() {
+      const build = getActiveBuild();
+      const parts = ['balance', 'feral', 'resto'].map(key =>
+        TALENT_TREES_SCHEMA[key].talents.map(t => build[t.id] || 0).join('')
+      );
+      return `#build=${STATE.spec}:${parts.join('-')}`;
+    }
+
+    function loadBuildFromHash() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#build=')) return false;
+      try {
+        const payload = hash.replace('#build=', '');
+        const [spec, treesStr] = payload.split(':');
+        if (!SPEC_META[spec] || !treesStr) return false;
+        const segments = treesStr.split('-');
+        if (segments.length !== 3) return false;
+
+        const keys = ['balance', 'feral', 'resto'];
+        const parsed = {};
+        let total = 0;
+        keys.forEach((k, idx) => {
+          const digits = segments[idx] || '';
+          TALENT_TREES_SCHEMA[k].talents.forEach((t, i) => {
+            const val = parseInt(digits[i] || '0', 10);
+            if (!isNaN(val) && val > 0 && val <= t.max) {
+              parsed[t.id] = val;
+              total += val;
+            }
+          });
+        });
+
+        if (total > 51) return false;
+        STATE.spec = spec;
+        STATE.customBuilds[spec] = parsed;
+        localStorage.setItem('druid_v3_spec', spec);
+        saveBuilds();
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function shareCurrentBuild() {
+      const hash = encodeBuildToHash();
+      const baseUrl = window.location.href.split('#')[0];
+      const fullUrl = `${baseUrl}${hash}`;
+      try {
+        history.replaceState(null, '', hash);
+      } catch {}
+      copyTextToClipboard(fullUrl, 'Enlace de la build copiado al portapapeles');
+    }
+
+    function setTalentTouchMode(mode) {
+      STATE.talentTouchMode = mode;
+      refreshSection('talentos');
+    }
+
+    function getTreePoints(treeKey, build) {
+      return TALENT_TREES_SCHEMA[treeKey].talents.reduce((sum, t) => sum + (build[t.id] || 0), 0);
+    }
+
+    function getTotalPoints(build) {
+      return getTreePoints('balance', build) + getTreePoints('feral', build) + getTreePoints('resto', build);
+    }
+
+    function getPointsAboveRow(treeKey, row, build) {
+      return TALENT_TREES_SCHEMA[treeKey].talents
+        .filter(t => t.r < row)
+        .reduce((sum, t) => sum + (build[t.id] || 0), 0);
+    }
+
+    function isTalentUnlocked(treeKey, talent, build) {
+      if (getPointsAboveRow(treeKey, talent.r, build) < talent.r * 5) return false;
+      if (talent.req) {
+        const reqTalent = TALENT_TREES_SCHEMA[treeKey].talents.find(t => t.id === talent.req);
+        if (reqTalent && (build[reqTalent.id] || 0) < reqTalent.max) return false;
+      }
+      return true;
+    }
+
+    function canRemovePoint(treeKey, talent, build) {
+      const cur = build[talent.id] || 0;
+      if (cur <= 0) return false;
+      const simulated = { ...build, [talent.id]: cur - 1 };
+      for (const other of TALENT_TREES_SCHEMA[treeKey].talents) {
+        const otherRank = simulated[other.id] || 0;
+        if (otherRank > 0) {
+          if (getPointsAboveRow(treeKey, other.r, simulated) < other.r * 5) return false;
+          if (other.req === talent.id && simulated[talent.id] < talent.max) return false;
+        }
+      }
+      return true;
+    }
+
+    function handleTalentClick(event, treeKey, talentId) {
+      STATE.inspectedTalent = { treeKey, talentId };
+      if (STATE.talentTouchMode === 'inspect') {
+        refreshSection('talentos');
+        return;
+      }
+      if (STATE.talentTouchMode === 'remove') {
+        handleTalentRightClick(event, treeKey, talentId);
+        return;
+      }
+
+      const build = getActiveBuild();
+      const talent = TALENT_TREES_SCHEMA[treeKey].talents.find(t => t.id === talentId);
+      if (!talent || !isTalentUnlocked(treeKey, talent, build)) {
+        refreshSection('talentos');
+        return;
+      }
+
+      const cur = build[talentId] || 0;
+      const total = getTotalPoints(build);
+      if (cur >= talent.max || total >= 51) return;
+
+      const add = event && event.shiftKey ? Math.min(talent.max - cur, 51 - total) : 1;
+      build[talentId] = cur + add;
+      saveBuilds();
+      refreshSection('talentos');
+    }
+
+    function handleTalentRightClick(event, treeKey, talentId) {
+      if (event) event.preventDefault();
+      const build = getActiveBuild();
+      const talent = TALENT_TREES_SCHEMA[treeKey].talents.find(t => t.id === talentId);
+      if (!talent || !canRemovePoint(treeKey, talent, build)) return;
+
+      build[talentId] = (build[talentId] || 0) - 1;
+      if (build[talentId] <= 0) delete build[talentId];
+      saveBuilds();
+      refreshSection('talentos');
+    }
+
+    function resetTree(treeKey) {
+      const build = getActiveBuild();
+      TALENT_TREES_SCHEMA[treeKey].talents.forEach(t => delete build[t.id]);
+      saveBuilds();
+      refreshSection('talentos');
+      showToast(`Rama ${TALENT_TREES_SCHEMA[treeKey].title} reiniciada`);
+    }
+
+    function restoreRecommendedBuild() {
+      STATE.customBuilds[STATE.spec] = { ...SPEC_BUILDS[STATE.spec].points };
+      saveBuilds();
+      refreshSection('talentos');
+      showToast(`Build recomendada (${SPEC_BUILDS[STATE.spec].label}) restaurada`);
+    }
+
+    function moveTalentTip(event) {
+      const tip = document.getElementById('talentTooltip');
+      if (!tip || tip.classList.contains('hidden')) return;
+      const pad = 16;
+      const w = tip.offsetWidth || 320;
+      const h = tip.offsetHeight || 160;
+      let left = event.clientX + pad;
+      let top = event.clientY + pad;
+      if (left + w > window.innerWidth - 10) left = Math.max(10, event.clientX - w - pad);
+      if (top + h > window.innerHeight - 10) top = Math.max(10, event.clientY - h - pad);
+      tip.style.left = `${left}px`;
+      tip.style.top = `${top}px`;
+    }
+
+    function showTalentTip(event, treeKey, talentId) {
+      const build = getActiveBuild();
+      const tree = TALENT_TREES_SCHEMA[treeKey];
+      const talent = tree.talents.find(t => t.id === talentId);
+      if (!talent) return;
+
+      const cur = build[talentId] || 0;
+      const unlocked = isTalentUnlocked(treeKey, talent, build);
+      const reqParts = [];
+      if (talent.r > 0) reqParts.push(`Requiere ${talent.r * 5} pts en ${tree.title}`);
+      if (talent.req) {
+        const parent = tree.talents.find(t => t.id === talent.req);
+        if (parent) reqParts.push(`Requiere ${parent.max}/${parent.max} en ${parent.name}`);
+      }
+
+      document.getElementById('ttName').textContent = talent.name;
+      const rankEl = document.getElementById('ttRank');
+      rankEl.textContent = `${cur}/${talent.max}`;
+      rankEl.className = `text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 shrink-0 ${
+        cur === talent.max ? 'text-amber-300' : cur > 0 ? 'text-orange-300' : unlocked ? 'text-emerald-300' : 'text-slate-500'
+      }`;
+
+      const reqEl = document.getElementById('ttReq');
+      reqEl.textContent = reqParts.length ? reqParts.join(' · ') : 'Sin requisitos previos (Fila 1)';
+      document.getElementById('ttDesc').textContent = talent.desc;
+
+      const why = SPEC_BUILDS[STATE.spec].reasons[talentId];
+      const whyEl = document.getElementById('ttWhy');
+      if (why) {
+        whyEl.textContent = `Por qué en ${SPEC_META[STATE.spec].name}: ${why}`;
+        whyEl.classList.remove('hidden');
+      } else {
+        whyEl.classList.add('hidden');
+      }
+
+      const tip = document.getElementById('talentTooltip');
+      tip.classList.remove('hidden');
+      moveTalentTip(event);
+    }
+
+    function hideTalentTip() {
+      const tip = document.getElementById('talentTooltip');
+      if (tip) tip.classList.add('hidden');
+    }
+
+    function renderTalentSection() {
+      const build = getActiveBuild();
+      const bPts = getTreePoints('balance', build);
+      const fPts = getTreePoints('feral', build);
+      const rPts = getTreePoints('resto', build);
+      const totalPts = bPts + fPts + rPts;
+      const specName = SPEC_META[STATE.spec].name;
+
+      const renderTreeCard = (treeKey) => {
+        const tree = TALENT_TREES_SCHEMA[treeKey];
+        const pts = getTreePoints(treeKey, build);
+
+        const arrowsSvg = tree.talents
+          .filter(t => t.req)
+          .map(t => {
+            const parent = tree.talents.find(p => p.id === t.req);
+            if (!parent) return '';
+            const x1 = parent.c * 100 + 50;
+            const y1 = parent.r * 70 + 32;
+            const x2 = t.c * 100 + 50;
+            const y2 = t.r * 70 + 32;
+            const active = (build[parent.id] || 0) >= parent.max;
+            return `<line x1="${x1}" y1="${y1 + 22}" x2="${x2}" y2="${y2 - 22}" stroke="${active ? '#facc15' : '#475569'}" stroke-width="2.5" stroke-linecap="round" />`;
+          }).join('');
+
+        const nodesHtml = tree.talents.map(t => {
+          const cur = build[t.id] || 0;
+          const unlocked = isTalentUnlocked(treeKey, t, build);
+          const stateClass = cur === t.max
+            ? 'state-maxed'
+            : cur > 0
+              ? 'state-progress'
+              : (unlocked && totalPts < 51)
+                ? 'state-available'
+                : 'state-locked';
+          const rankColor = cur === t.max
+            ? 'text-amber-300'
+            : cur > 0
+              ? 'text-orange-300'
+              : unlocked
+                ? 'text-emerald-300'
+                : 'text-slate-500';
+
+          return `
+            <div
+              class="talent-node ${stateClass}"
+              style="grid-row:${t.r + 1}; grid-column:${t.c + 1};"
+              onclick="handleTalentClick(event, '${treeKey}', '${t.id}')"
+              oncontextmenu="handleTalentRightClick(event, '${treeKey}', '${t.id}')"
+              onmouseenter="showTalentTip(event, '${treeKey}', '${t.id}')"
+              onmousemove="moveTalentTip(event)"
+              onmouseleave="hideTalentTip()"
+            >
+              <img src="${whIcon(t.icon)}" alt="${t.name}" class="w-full h-full object-cover rounded-[7px]" onerror="this.src='https://placehold.co/46x46/121b20/facc15?text=★'" />
+              <span class="talent-rank ${rankColor}">${cur}/${t.max}</span>
+            </div>`;
+        }).join('');
+
+        return `
+          <div class="glass-card rounded-2xl p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between border-b border-slate-700/50 pb-2">
+              <div class="flex items-center gap-2">
+                <span>${tree.icon}</span>
+                <h3 class="font-display text-sm font-bold text-slate-100 tracking-wide">${tree.title}</h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-sm font-extrabold accent-2-text">${pts}</span>
+                <button onclick="resetTree('${treeKey}')" title="Reiniciar rama" class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-xs text-slate-300 hover:text-white hover:border-amber-400 transition">↺</button>
+              </div>
+            </div>
+            <div class="talent-grid-wrap">
+              <svg class="talent-arrows" viewBox="0 0 400 484" preserveAspectRatio="none">${arrowsSvg}</svg>
+              ${nodesHtml}
+            </div>
+          </div>`;
+      };
+
+      return `
+        <section id="talentos" class="scroll-mt-24 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-700/40">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold accent-text">3. Árboles de Talentos Exactos · ${specName}</h2>
+              <p class="text-xs text-slate-400 mt-0.5">PC: Clic izq. suma · Shift+Clic llena · Clic der. quita. Móvil: usa el selector de modo táctil.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono font-bold text-amber-300">
+                ${bPts} / ${fPts} / ${rPts} · (${totalPts}/51 pts)
+              </span>
+              <button onclick="shareCurrentBuild()" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-slate-100 text-xs font-bold hover:border-amber-400 transition">
+                🔗 Compartir build
+              </button>
+              <button onclick="restoreRecommendedBuild()" class="px-3 py-1.5 rounded-lg accent-bg text-slate-950 text-xs font-bold hover:opacity-90 transition">
+                Restaurar ${SPEC_BUILDS[STATE.spec].label}
+              </button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/70 border border-slate-700/50 rounded-xl px-3 py-2 text-xs">
+            <span class="text-slate-400 font-medium">Modo de toque / clic:</span>
+            <div class="inline-flex gap-1">
+              ${[
+                ['add', '+ Sumar'],
+                ['remove', '− Quitar'],
+                ['inspect', 'ℹ Inspeccionar']
+              ].map(([mKey, mLabel]) => `
+                <button onclick="setTalentTouchMode('${mKey}')" class="px-2.5 py-1 rounded-lg font-bold transition ${
+                  STATE.talentTouchMode === mKey ? 'accent-bg text-slate-950' : 'bg-slate-800 text-slate-300 hover:text-white'
+                }">${mLabel}</button>`).join('')}
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            ${renderTreeCard('balance')}
+            ${renderTreeCard('feral')}
+            ${renderTreeCard('resto')}
+          </div>
+          ${(() => {
+            if (!STATE.inspectedTalent) return '';
+            const tTree = TALENT_TREES_SCHEMA[STATE.inspectedTalent.treeKey];
+            const tObj = tTree && tTree.talents.find(x => x.id === STATE.inspectedTalent.talentId);
+            if (!tObj) return '';
+            const curR = build[tObj.id] || 0;
+            const whyTxt = SPEC_BUILDS[STATE.spec].reasons[tObj.id];
+            return `
+              <div class="glass-card rounded-xl p-4 border border-amber-400/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <img src="${whIcon(tObj.icon)}" alt="${tObj.name}" class="w-10 h-10 rounded-lg border border-amber-400/60 shrink-0" />
+                  <div class="space-y-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <strong class="font-display text-sm text-amber-300">${tObj.name}</strong>
+                      <span class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-200">${curR}/${tObj.max}</span>
+                      <span class="text-[11px] text-slate-400">(${tTree.title})</span>
+                    </div>
+                    <p class="text-xs text-slate-200">${tObj.desc}</p>
+                    ${whyTxt ? `<p class="text-[11px] text-amber-200/90">★ ${whyTxt}</p>` : ''}
+                  </div>
+                </div>
+              </div>`;
+          })()}
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 px-1">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm border border-emerald-400 inline-block"></span> Disponible</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm border border-orange-400 inline-block"></span> En progreso</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm border border-amber-400 inline-block"></span> Al máximo</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm border border-slate-600 inline-block"></span> Bloqueado</span>
+            </div>
+            <span>Las líneas conectan talentos con requisito previo. Cada 5 puntos en una rama desbloquean la siguiente fila.</span>
+          </div>
+        </section>`;
+    }
+
+    function renderHero() {
+      const m = SPEC_META[STATE.spec];
+      document.getElementById('heroBanner').innerHTML = `
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full accent-soft-bg accent-text border accent-border">
+            <span>${m.icon}</span> Especialización activa: ${m.name}
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-wide">${m.title}</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">${m.subtitle}</p>
+        </div>
+        <div class="bg-[#060b0f]/85 border border-slate-700/60 rounded-xl p-4 min-w-[240px] space-y-1.5">
+          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Prioridad de estadísticas</p>
+          <p class="text-xs sm:text-sm font-bold accent-2-text">${m.stats}</p>
+          <p class="text-[11px] text-emerald-400 pt-1">● Build guardada en navegador</p>
+        </div>`;
+    }
+
+    function renderPatchesSection() {
+      const sum = DATA.blizzardSummary.filter(matchSearch);
+      const pts = DATA.patches.filter(matchSearch);
+      if (STATE.search && !sum.length && !pts.length) return '';
+      return `
+        <section id="parches" class="scroll-mt-24">
+          <h2 class="font-display text-xl sm:text-2xl font-bold accent-text mb-4 pb-2 border-b border-slate-700/40">1. Actualizaciones de Blizzard en WoW: Forever</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="glass-card rounded-2xl p-5">
+              <h3 class="font-display text-base font-bold accent-2-text mb-3">Cambios clave del Druida frente a Classic</h3>
+              <ul class="list-disc pl-5 space-y-2 text-sm text-slate-200">
+                ${sum.map(x => `<li>${x}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <h3 class="font-display text-base font-bold accent-2-text mb-3">Notas recientes y referencias</h3>
+              <ul class="space-y-3 text-sm">
+                ${pts.map(p => `
+                  <li class="pb-3 border-b border-slate-700/40 last:border-none last:pb-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-[11px] font-mono text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded">${p.date}</span>
+                      <a href="${p.link}" target="_blank" rel="noopener" class="font-semibold accent-text hover:underline">${p.title} ↗</a>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-1">${p.summary}</p>
+                  </li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderLevelingSection() {
+      const stages = DATA.leveling.stages.filter(matchSearch);
+      const races = DATA.leveling.races.filter(r => matchFaction(r.faction) && matchSearch(r));
+      const routes = DATA.leveling.routes.filter(r => matchFaction(r.faction) && matchSearch(r));
+      const quests = DATA.leveling.classQuests.filter(q => matchFaction(q.faction) && matchSearch(q));
+      if (STATE.search && !stages.length && !races.length && !routes.length && !quests.length) return '';
+      return `
+        <section id="leveo" class="scroll-mt-24 space-y-5">
+          <h2 class="font-display text-xl sm:text-2xl font-bold accent-text pb-2 border-b border-slate-700/40">2. Guía Estratégica de Leveo (1–60)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${stages.map(s => `
+              <div class="glass-card rounded-2xl p-5 space-y-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider ${s.color}">${s.badge}</span>
+                <h3 class="font-display text-base font-bold text-white">${s.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${s.text}</p>
+              </div>`).join('')}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${races.map(r => `
+              <div class="glass-card rounded-2xl p-5">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <h3 class="font-display text-base font-bold accent-2-text">${r.name}</h3>
+                  ${factionBadge(r.faction)}
+                </div>
+                <ul class="list-disc pl-4 space-y-1.5 text-xs text-slate-300">
+                  ${r.racials.map(rc => `<li>${rc}</li>`).join('')}
+                </ul>
+              </div>`).join('')}
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 glass-card rounded-2xl p-5 overflow-x-auto">
+              <h3 class="font-display text-base font-bold accent-2-text mb-3">Rutas de zonas y mazmorras</h3>
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-700/60 text-slate-400 uppercase">
+                    <th class="py-2 pr-2">Nivel</th>
+                    <th class="py-2 pr-2">Zonas</th>
+                    <th class="py-2 pr-2">Mazmorra</th>
+                    <th class="py-2">Consejo</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-700/40">
+                  ${routes.map(r => `
+                    <tr>
+                      <td class="py-2.5 pr-2 font-bold text-amber-300 whitespace-nowrap">${r.range}</td>
+                      <td class="py-2.5 pr-2 text-slate-200">${r.zones}</td>
+                      <td class="py-2.5 pr-2 text-emerald-300">${r.dungeons}</td>
+                      <td class="py-2.5 text-slate-400">${r.tip}</td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="lg:col-span-5 glass-card rounded-2xl p-5">
+              <h3 class="font-display text-base font-bold accent-2-text mb-3">Misiones de clase obligatorias</h3>
+              <ul class="space-y-2.5 text-xs">
+                ${quests.map(q => `
+                  <li class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-700/50 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-bold text-amber-300">Nv. ${q.level} · ${whQuest(q.questId, q.name)}</span>
+                      ${factionBadge(q.faction)}
+                    </div>
+                    <p class="text-slate-400">${q.desc}</p>
+                  </li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderProfessionsSection() {
+      const list = DATA.professions.filter(matchSearch);
+      if (STATE.search && !list.length) return '';
+      return `
+        <section id="profesiones" class="scroll-mt-24">
+          <h2 class="font-display text-xl sm:text-2xl font-bold accent-text mb-4 pb-2 border-b border-slate-700/40">4. Profesiones Recomendadas</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${list.map(p => `
+              <div class="glass-card rounded-2xl p-5">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <h3 class="font-display text-base font-bold accent-2-text">${p.pair}</h3>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-emerald-300">${p.focus}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300">${p.why}</p>
+              </div>`).join('')}
+          </div>
+        </section>`;
+    }
+
+    function renderMacrosSection() {
+      const macrosFiltered = STATE.search
+        ? DATA.macros.filter(matchSearch)
+        : DATA.macros.filter(m => m.cat === STATE.macroTab);
+      if (STATE.search && !macrosFiltered.length) return '';
+      return `
+        <section id="macros" class="scroll-mt-24 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-700/40">
+            <h2 class="font-display text-xl sm:text-2xl font-bold accent-text">5. Biblioteca de Macros (Cliente en Español)</h2>
+            <div class="inline-flex flex-wrap gap-1 bg-slate-900/90 border border-slate-700/60 p-1 rounded-xl">
+              ${[
+                ['general', 'Generales'],
+                ['equilibrio', 'Equilibrio'],
+                ['gato', 'Feral Gato'],
+                ['oso', 'Feral Oso'],
+                ['restauracion', 'Recuperación']
+              ].map(([key, label]) => `
+                <button onclick="setMacroTab('${key}')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${
+                  STATE.macroTab === key && !STATE.search ? 'accent-bg text-slate-950' : 'text-slate-400 hover:text-white'
+                }">${label}</button>`).join('')}
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${macrosFiltered.map(m => `
+              <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+                <div>
+                  <h3 class="font-display text-sm sm:text-base font-bold accent-2-text">${m.title}</h3>
+                  <p class="text-xs text-slate-400 mt-1">${m.desc}</p>
+                  <pre class="mt-3 p-3 rounded-xl bg-[#050a0e] border border-slate-700/60 text-emerald-300 font-mono text-xs whitespace-pre-wrap overflow-x-auto">${m.code}</pre>
+                </div>
+                <div>
+                  <button onclick="copyMacro('${encodeURIComponent(m.code)}')" class="px-3.5 py-1.5 rounded-lg accent-bg text-slate-950 text-xs font-bold hover:opacity-90 transition">Copiar macro</button>
+                </div>
+              </div>`).join('')}
+          </div>
+        </section>`;
+    }
+
+    function renderRotationSection() {
+      const spec = STATE.spec;
+      const specName = SPEC_META[spec].name;
+      const rotItems = (DATA.rotations[spec][STATE.rotTab] || []).filter(matchSearch);
+      if (STATE.search && !rotItems.length) return '';
+      return `
+        <section id="rotacion" class="scroll-mt-24 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-700/40">
+            <h2 class="font-display text-xl sm:text-2xl font-bold accent-text">6. Rotación y Prioridades · ${specName}</h2>
+            <div class="inline-flex gap-1 bg-slate-900/90 border border-slate-700/60 p-1 rounded-xl">
+              <button onclick="setRotTab('leveling')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${STATE.rotTab === 'leveling' ? 'accent-bg text-slate-950' : 'text-slate-400 hover:text-white'}">Durante el Leveo</button>
+              <button onclick="setRotTab('raid')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${STATE.rotTab === 'raid' ? 'accent-bg text-slate-950' : 'text-slate-400 hover:text-white'}">Nivel 60 / Raid</button>
+            </div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 space-y-3">
+            ${rotItems.map((step, idx) => `
+              <div class="flex items-start gap-3 pb-3 border-b border-slate-700/40 last:border-none last:pb-0">
+                <span class="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 font-mono text-[11px] font-bold text-amber-300 shrink-0">${step.lvl}</span>
+                <p class="text-xs sm:text-sm text-slate-200"><strong class="accent-text mr-1">${idx + 1}.</strong>${step.text}</p>
+              </div>`).join('')}
+          </div>
+        </section>`;
+    }
+
+    function renderWeaponsSection() {
+      const spec = STATE.spec;
+      const specName = SPEC_META[spec].name;
+      const list = (DATA.weapons[spec] || []).filter(w => matchFaction(w.faction) && matchSearch(w));
+      if (STATE.search && !list.length) return '';
+      return `
+        <section id="armas" class="scroll-mt-24">
+          <h2 class="font-display text-xl sm:text-2xl font-bold accent-text mb-4 pb-2 border-b border-slate-700/40">7. Mejores Armas cada 10 Niveles · ${specName}</h2>
+          <div class="glass-card rounded-2xl overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="bg-slate-900/80 border-b border-slate-700/60 text-slate-300 uppercase text-[11px]">
+                  <th class="p-3">Nivel</th>
+                  <th class="p-3">Arma (Wowhead)</th>
+                  <th class="p-3">Tipo</th>
+                  <th class="p-3">Origen</th>
+                  <th class="p-3">Motivo</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-700/40">
+                ${list.map(w => `
+                  <tr class="hover:bg-white/5 transition">
+                    <td class="p-3 font-bold text-amber-300 whitespace-nowrap">Nv. ${w.level}</td>
+                    <td class="p-3">${whItem(w.id, w.name)}</td>
+                    <td class="p-3 text-slate-300">${w.type}</td>
+                    <td class="p-3 text-slate-300">${w.source}</td>
+                    <td class="p-3 text-slate-400 text-xs">${w.note}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>`;
+    }
+
+    function renderPrebisSection() {
+      const spec = STATE.spec;
+      const specName = SPEC_META[spec].name;
+      const prebisList = (DATA.prebis[spec] || []).filter(i => matchSearch(i));
+      if (STATE.search && !prebisList.length) return '';
+      const donePrebis = prebisList.filter(i => STATE.progress[`prebis_${spec}_${i.slot}`]).length;
+      const prebisPct = prebisList.length ? Math.round((donePrebis / prebisList.length) * 100) : 0;
+      return `
+        <section id="prebis" class="scroll-mt-24 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-700/40">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold accent-text">8. Set Pre-BiS Nivel 60 (16 Ranuras) · ${specName}</h2>
+              <p class="text-xs text-slate-400 mt-0.5">Pasa el ratón por cualquier objeto para ver sus estadísticas reales en Wowhead.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold text-emerald-400">${donePrebis}/${prebisList.length} (${prebisPct}%)</span>
+              <div class="w-36 h-2.5 bg-slate-900 border border-slate-700 rounded-full overflow-hidden">
+                <div class="h-full bg-emerald-400 transition-all duration-300" style="width:${prebisPct}%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card rounded-2xl overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="bg-slate-900/80 border-b border-slate-700/60 text-slate-300 uppercase text-[11px]">
+                  <th class="p-3 w-10">✓</th>
+                  <th class="p-3">Ranura</th>
+                  <th class="p-3 text-amber-300">Tier S (Pre-BiS)</th>
+                  <th class="p-3 text-sky-300">Tier A (Alternativa)</th>
+                  <th class="p-3 text-slate-400">Tier B (Rápida)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-700/40">
+                ${prebisList.map(i => {
+                  const id = `prebis_${spec}_${i.slot}`;
+                  const checked = !!STATE.progress[id];
+                  return `
+                    <tr class="${checked ? 'checked-row' : 'hover:bg-white/5'} transition">
+                      <td class="p-3"><input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${id}', 'prebis')" class="w-4 h-4 accent-emerald-400 cursor-pointer" /></td>
+                      <td class="p-3 font-bold text-slate-200 whitespace-nowrap">${i.slot}</td>
+                      <td class="p-3">${whItem(i.s[0], i.s[1])}</td>
+                      <td class="p-3">${whItem(i.a[0], i.a[1])}</td>
+                      <td class="p-3">${whItem(i.b[0], i.b[1])}</td>
+                    </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>`;
+    }
+
+    function renderRaidsSection() {
+      const visiblePins = DATA.raidMapPins.filter(p => matchFaction(p.faction));
+      const activeRPin = visiblePins.find(p => p.id === STATE.activeRaidPin) || visiblePins[0];
+      const attunes = DATA.attunements.filter(a => matchFaction(a.faction) && matchSearch(a));
+      if (STATE.search && !attunes.length) return '';
+
+      const raidRoutes = [
+        { from: 'stormwind', to: 'brm_raid', color: 'rgba(59, 130, 246, 0.7)' },
+        { from: 'kargath', to: 'brm_raid', color: 'rgba(239, 68, 68, 0.7)' },
+        { from: 'brm_raid', to: 'onyxia', color: 'rgba(250, 204, 21, 0.6)' },
+        { from: 'hyjal', to: 'azshara', color: 'rgba(16, 185, 129, 0.65)' }
+      ];
+
+      return `
+        <section id="raids" class="scroll-mt-24 space-y-5">
+          <div class="pb-2 border-b border-slate-700/40">
+            <h2 class="font-display text-xl sm:text-2xl font-bold accent-text">9. Bandas de WoW: Forever, Accesos y Mapa Interactivo</h2>
+            <p class="text-xs text-slate-400 mt-0.5 compact-hide">Verificado para el lanzamiento de bandas (9 de diciembre): Profundidades de los Túmulos (10j), Cima Hyjal (20j) y Guarida de Onyxia (40j), más preparación de fases futuras.</p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div class="lg:col-span-7">
+              ${renderAzerothMapSvg(visiblePins, activeRPin.id, 'setRaidPin', { routes: raidRoutes })}
+            </div>
+            <div class="lg:col-span-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">${activeRPin.status}</span>
+                ${factionBadge(activeRPin.faction)}
+              </div>
+              <h3 class="font-display text-lg font-bold accent-2-text">${activeRPin.name}</h3>
+              <div class="text-xs space-y-1 bg-slate-900/75 border border-slate-700/60 rounded-xl p-3">
+                <p><span class="text-slate-400">Ubicación:</span> <span class="text-slate-100 font-semibold">${activeRPin.coords}</span></p>
+                <p><span class="text-slate-400">Acceso:</span> <span class="text-amber-300 font-semibold">${activeRPin.attune}</span></p>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${activeRPin.desc}</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${visiblePins.map(p => `
+                  <button onclick="setRaidPin('${p.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+                    p.id === activeRPin.id ? 'accent-bg text-slate-950 border-transparent' : 'bg-slate-900/80 text-slate-300 border-slate-700 hover:border-slate-500'
+                  }">${p.name.split(' (')[0]}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${attunes.map(a => `
+              <div class="glass-card rounded-2xl p-5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <h3 class="font-display text-base font-bold accent-2-text">${a.raid}</h3>
+                  ${factionBadge(a.faction)}
+                </div>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-800 text-amber-300 border border-amber-400/30">${a.phase}</span>
+                  <span class="text-xs text-slate-400">Nv. mín. ${a.minLevel}</span>
+                </div>
+                <p class="text-xs text-slate-400 mb-1">Acceso: ${a.questHtml}</p>
+                <p class="text-[11px] text-slate-400 mb-3">Inicio / Entrada: ${a.startNpc}</p>
+                <div class="divide-y divide-slate-700/40">
+                  ${a.steps.map((st, idx) => {
+                    const id = `attune_${a.id}_${idx}`;
+                    const done = !!STATE.progress[id];
+                    return `
+                      <label class="flex items-start gap-2.5 py-2 cursor-pointer text-xs sm:text-sm ${done ? 'line-through text-slate-500' : 'text-slate-200'}">
+                        <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleCheck('${id}', 'raids')" class="mt-0.5 w-4 h-4 accent-emerald-400 shrink-0" />
+                        <span>${idx + 1}. ${st}</span>
+                      </label>`;
+                  }).join('')}
+                </div>
+              </div>`).join('')}
+          </div>
+        </section>`;
+    }
+
+    function renderEndgameSection() {
+      const list = DATA.endgame60.filter(matchSearch);
+      if (STATE.search && !list.length) return '';
+      return `
+        <section id="hoja60" class="scroll-mt-24 pb-12">
+          <h2 class="font-display text-xl sm:text-2xl font-bold accent-text mb-4 pb-2 border-b border-slate-700/40">10. Hoja de Ruta: Qué empezar a hacer al Nivel 60</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${list.map(phase => `
+              <div class="glass-card rounded-2xl p-5">
+                <h3 class="font-display text-base font-bold accent-2-text mb-3">${phase.phase}</h3>
+                <div class="divide-y divide-slate-700/40">
+                  ${phase.tasks.map((t, idx) => {
+                    const id = `endgame_${phase.id}_${idx}`;
+                    const done = !!STATE.progress[id];
+                    return `
+                      <label class="flex items-start gap-2.5 py-2 cursor-pointer text-xs sm:text-sm ${done ? 'line-through text-slate-500' : 'text-slate-200'}">
+                        <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleCheck('${id}', 'hoja60')" class="mt-0.5 w-4 h-4 accent-emerald-400 shrink-0" />
+                        <span>${t}</span>
+                      </label>`;
+                  }).join('')}
+                </div>
+              </div>`).join('')}
+          </div>
+        </section>`;
+    }
+
+    const SECTION_RENDERERS = {
+      parches: renderPatchesSection,
+      leveo: renderLevelingSection,
+      talentos: renderTalentSection,
+      profesiones: renderProfessionsSection,
+      macros: renderMacrosSection,
+      rotacion: renderRotationSection,
+      armas: renderWeaponsSection,
+      prebis: renderPrebisSection,
+      tier05: renderTier05Section,
+      consumibles: renderConsumablesSection,
+      raids: renderRaidsSection,
+      hoja60: renderEndgameSection
+    };
+
+    const WOWHEAD_SECTIONS = new Set(['leveo', 'rotacion', 'armas', 'prebis', 'tier05', 'consumibles', 'raids']);
+
+    function refreshSection(key) {
+      const slot = document.getElementById(`slot-${key}`);
+      const fn = SECTION_RENDERERS[key];
+      if (!slot || !fn) return;
+      slot.innerHTML = fn();
+      if (WOWHEAD_SECTIONS.has(key) && window.$WowheadPower && typeof window.$WowheadPower.refreshLinks === 'function') {
+        window.$WowheadPower.refreshLinks();
+      }
+    }
+
+    let scrollspyObserver = null;
+    function initScrollspy() {
+      if (scrollspyObserver) scrollspyObserver.disconnect();
+      const navLinks = Array.from(document.querySelectorAll('.nav-item'));
+      const sections = document.querySelectorAll('#content section[id]');
+      if (!sections.length || !('IntersectionObserver' in window)) return;
+
+      scrollspyObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+              link.classList.toggle('active-nav', link.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+      sections.forEach(sec => scrollspyObserver.observe(sec));
+    }
+
+    function renderAll() {
+      renderHero();
+      const keys = Object.keys(SECTION_RENDERERS);
+      let visibleCount = 0;
+
+      const slotsHtml = keys.map(key => {
+        const html = SECTION_RENDERERS[key]();
+        if (html && html.trim()) visibleCount++;
+        return `<div id="slot-${key}">${html}</div>`;
+      }).join('');
+
+      const emptyBanner = STATE.search && visibleCount === 0
+        ? `<div class="glass-card rounded-2xl p-8 text-center space-y-2">
+            <p class="font-display text-lg text-amber-300">Sin resultados para «${STATE.search}»</p>
+            <p class="text-xs text-slate-400">Prueba con otro término (ej. Eclipse, Hyjal, Demosaurio, Corazón Feral o Arreglo rápido).</p>
+          </div>`
+        : '';
+
+      document.getElementById('content').innerHTML = slotsHtml + emptyBanner;
+
+      const badge = document.getElementById('searchCountBadge');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (STATE.search) {
+        badge.textContent = `${visibleCount} sec.`;
+        badge.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+      }
+
+      if (window.$WowheadPower && typeof window.$WowheadPower.refreshLinks === 'function') {
+        window.$WowheadPower.refreshLinks();
+      }
+      initScrollspy();
+    }
+
+    async function fetchNetlifyUpdates() {
+      const badge = document.getElementById('autoUpdateBadge');
+      try {
+        const [metaRes, patchesRes] = await Promise.all([
+          fetch('data/meta.json', { cache: 'no-cache' }),
+          fetch('data/patches.json', { cache: 'no-cache' })
+        ]);
+        if (metaRes.ok) {
+          const meta = await metaRes.json();
+          const dt = meta.lastChecked
+            ? new Date(meta.lastChecked).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' })
+            : 'Hoy';
+          if (badge) badge.textContent = `● Auto-actualizado: ${dt} (${meta.mode || 'RSS'})`;
+        }
+        if (patchesRes.ok) {
+          const pData = await patchesRes.json();
+          if (Array.isArray(pData.items) && pData.items.length) {
+            DATA.patches = pData.items;
+            refreshSection('parches');
+          }
+        }
+      } catch {}
+    }
+
+    function initParticles() {
+      const canvas = document.getElementById('particleCanvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, particles = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < 40; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -(Math.random() * 0.35 + 0.1),
+          a: Math.random() * 0.6 + 0.15
+        });
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        const rgb = SPEC_META[STATE.spec].particleColor;
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, ${p.a})`;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = `rgba(${rgb}, 0.8)`;
+          ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    function applySpecTheme() {
+      document.body.setAttribute('data-spec', STATE.spec);
+      document.querySelectorAll('.spec-btn').forEach(btn => {
+        const active = btn.dataset.spec === STATE.spec;
+        btn.className = `spec-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+          active ? 'accent-bg text-slate-950 shadow-md' : 'text-slate-400 hover:text-white'
+        }`;
+      });
+    }
+
+    function applyCompactMode() {
+      document.body.classList.toggle('compact-mode', STATE.compactMode);
+      const btn = document.getElementById('compactToggleBtn');
+      if (btn) {
+        btn.className = `px-3 py-2 rounded-xl border text-xs font-bold transition ${
+          STATE.compactMode
+            ? 'accent-bg text-slate-950 border-transparent shadow-md'
+            : 'bg-slate-900/90 border-slate-700/60 text-slate-300 hover:text-white hover:border-[var(--accent)]'
+        }`;
+        btn.textContent = STATE.compactMode ? '📺 Compacto: ON' : '📺 Compacto';
+      }
+    }
+
+    function setupEvents() {
+      document.querySelectorAll('.spec-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          STATE.spec = btn.dataset.spec;
+          localStorage.setItem('druid_v3_spec', STATE.spec);
+          applySpecTheme();
+          renderAll();
+        });
+      });
+
+      const factionSelect = document.getElementById('factionFilter');
+      factionSelect.value = STATE.faction;
+      factionSelect.addEventListener('change', e => {
+        STATE.faction = e.target.value;
+        localStorage.setItem('druid_v3_faction', STATE.faction);
+        renderAll();
+      });
+
+      document.getElementById('compactToggleBtn').addEventListener('click', () => {
+        STATE.compactMode = !STATE.compactMode;
+        localStorage.setItem('druid_v3_compact', String(STATE.compactMode));
+        applyCompactMode();
+        showToast(STATE.compactMode ? 'Modo Compacto activado (Segunda pantalla)' : 'Modo Completo restaurado');
+      });
+
+      const searchEl = document.getElementById('globalSearch');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      let searchDebounce = null;
+      searchEl.addEventListener('input', e => {
+        clearTimeout(searchDebounce);
+        searchDebounce = setTimeout(() => {
+          STATE.search = e.target.value.trim().toLowerCase();
+          renderAll();
+        }, 120);
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        searchEl.value = '';
+        STATE.search = '';
+        renderAll();
+        searchEl.focus();
+      });
+
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const toggleSidebar = open => {
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.classList.toggle('hidden', !open);
+      };
+      document.getElementById('openSidebar').addEventListener('click', () => toggleSidebar(true));
+      document.getElementById('closeSidebar').addEventListener('click', () => toggleSidebar(false));
+      backdrop.addEventListener('click', () => toggleSidebar(false));
+      document.querySelectorAll('.nav-item').forEach(link => link.addEventListener('click', () => toggleSidebar(false)));
+
+      document.getElementById('exportProgress').addEventListener('click', () => {
+        const payload = {
+          version: '4.0',
+          progress: STATE.progress,
+          customBuilds: STATE.customBuilds
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'progreso-druida-wow-forever-v4.json';
+        a.click();
+        showToast('Progreso y builds exportados en JSON');
+      });
+
+      document.getElementById('importProgress').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (imported && typeof imported === 'object' && 'progress' in imported) {
+              STATE.progress = imported.progress || {};
+              if (imported.customBuilds) {
+                STATE.customBuilds = imported.customBuilds;
+                saveBuilds();
+              }
+            } else {
+              STATE.progress = imported || {};
+            }
+            localStorage.setItem('druid_v3_progress', JSON.stringify(STATE.progress));
+            renderAll();
+            showToast('Progreso y builds importados correctamente');
+          } catch {
+            showToast('Error: archivo JSON inválido');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      const resetModal = document.getElementById('resetModal');
+      const openModal = () => { resetModal.classList.remove('hidden'); resetModal.classList.add('flex'); };
+      const closeModal = () => { resetModal.classList.add('hidden'); resetModal.classList.remove('flex'); };
+
+      document.getElementById('openResetBtn').addEventListener('click', openModal);
+      document.getElementById('closeResetModal').addEventListener('click', closeModal);
+      document.getElementById('cancelResetModal').addEventListener('click', closeModal);
+      resetModal.addEventListener('click', e => { if (e.target === resetModal) closeModal(); });
+
+      document.getElementById('resetChecksOnly').addEventListener('click', () => {
+        STATE.progress = {};
+        localStorage.removeItem('druid_v3_progress');
+        closeModal();
+        renderAll();
+        showToast('Checkboxes reiniciados');
+      });
+      document.getElementById('resetBuildsOnly').addEventListener('click', () => {
+        STATE.customBuilds = {};
+        localStorage.removeItem('druid_v3_builds');
+        closeModal();
+        refreshSection('talentos');
+        showToast('Builds restauradas a las recomendadas');
+      });
+      document.getElementById('resetEverything').addEventListener('click', () => {
+        STATE.progress = {};
+        STATE.customBuilds = {};
+        localStorage.removeItem('druid_v3_progress');
+        localStorage.removeItem('druid_v3_builds');
+        closeModal();
+        renderAll();
+        showToast('Todo el progreso ha sido restablecido');
+      });
+    }
+
+    window.toggleCheck = toggleCheck;
+    window.copyMacro = copyMacro;
+    window.setMacroTab = setMacroTab;
+    window.setRotTab = setRotTab;
+    window.setT05Pin = setT05Pin;
+    window.setRaidPin = setRaidPin;
+    window.showTalentTip = showTalentTip;
+    window.moveTalentTip = moveTalentTip;
+    window.hideTalentTip = hideTalentTip;
+    window.handleTalentClick = handleTalentClick;
+    window.handleTalentRightClick = handleTalentRightClick;
+    window.resetTree = resetTree;
+    window.restoreRecommendedBuild = restoreRecommendedBuild;
+    window.shareCurrentBuild = shareCurrentBuild;
+    window.setTalentTouchMode = setTalentTouchMode;
+
+    const loadedFromUrl = loadBuildFromHash();
+    applySpecTheme();
+    applyCompactMode();
+    setupEvents();
+    renderAll();
+    initParticles();
+    fetchNetlifyUpdates();
+    if (loadedFromUrl) {
+      showToast(`Build cargada desde enlace (${SPEC_META[STATE.spec].name})`);
+    }
+  </script>
+</body>
+</html>
