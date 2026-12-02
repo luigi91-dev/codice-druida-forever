@@ -2101,21 +2101,31 @@
 
     function renderPatchesSection() {
       const sum = DATA.blizzardSummary.filter(matchSearch);
-      const pts = DATA.patches.filter(matchSearch);
+      const pts = [...DATA.patches]
+        .filter(matchSearch)
+        .sort((a, b) => {
+          const da = Date.parse(a.date || '') || 0;
+          const db = Date.parse(b.date || '') || 0;
+          if (db !== da) return db - da;
+          return String(b.date || '').localeCompare(String(a.date || ''));
+        });
       if (STATE.search && !sum.length && !pts.length) return '';
       return `
         <section id="parches" class="scroll-mt-24">
           <h2 class="font-display text-xl sm:text-2xl font-bold accent-text mb-4 pb-2 border-b border-slate-700/40">1. Actualizaciones de Blizzard en WoW: Forever</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
             <div class="glass-card rounded-2xl p-5">
               <h3 class="font-display text-base font-bold accent-2-text mb-3">Cambios clave del Druida frente a Classic</h3>
               <ul class="list-disc pl-5 space-y-2 text-sm text-slate-200">
                 ${sum.map(x => `<li>${x}</li>`).join('')}
               </ul>
             </div>
-            <div class="glass-card rounded-2xl p-5">
-              <h3 class="font-display text-base font-bold accent-2-text mb-3">Notas recientes y referencias</h3>
-              <ul class="space-y-3 text-sm">
+            <div class="glass-card rounded-2xl p-5 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="font-display text-base font-bold accent-2-text">Notas recientes y referencias</h3>
+                <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-800/90 border border-slate-700 text-slate-300 shrink-0">${pts.length} entradas</span>
+              </div>
+              <ul class="max-h-80 overflow-y-auto pr-2 space-y-3 text-sm">
                 ${pts.map(p => `
                   <li class="pb-3 border-b border-slate-700/40 last:border-none last:pb-0">
                     <div class="flex items-center gap-2 flex-wrap">
@@ -2125,6 +2135,7 @@
                     <p class="text-xs text-slate-400 mt-1">${p.summary}</p>
                   </li>`).join('')}
               </ul>
+              ${pts.length > 3 ? '<p class="text-[11px] text-slate-400 text-center pt-2.5 mt-2 border-t border-slate-700/40">Desliza dentro del recuadro para ver publicaciones anteriores ↓</p>' : ''}
             </div>
           </div>
         </section>`;
