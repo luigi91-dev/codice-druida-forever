@@ -1,0 +1,38 @@
+name: Auto-actualizar Códice Druida
+on:
+schedule:
+- cron: '0 6 * * *'
+workflow_dispatch:
+permissions:
+contents: write
+pull-requests: write
+jobs:
+update:
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v4
+- uses: actions/setup-node@v4
+with:
+node-version: '20'
+      - name: Buscar parches nuevos
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/auto-update.js
+
+      - name: Guardar cambios en GitHub
+        run: |
+          git config user.name "druid-codex-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/patches.json data/meta.json
+          git diff --cached --quiet || git commit -m "chore: actualización automática de parches Druida"
+          git push
+
+      - name: Avisar si hay cambios de meta
+        if: hashFiles('data/meta-review.md') != ''
+        uses: peter-evans/create-pull-request@v6
+        with:
+          add-paths: data/meta-review.md
+          commit-message: "docs: propuesta de revisión de meta por nuevo parche"
+          branch: bot/meta-review
+          title: "Revisión de Meta Druida detectada por nuevo parche"
+          body: "La IA ha detectado cambios relevantes en el último parche. Revisa data/meta-review.md antes de actualizar talentos, rotación o Pre-BiS."
