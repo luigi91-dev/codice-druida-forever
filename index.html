@@ -215,8 +215,8 @@
 </head>
 <body data-spec="equilibrio" class="font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 overflow-x-hidden">
   <canvas id="particleCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-70"></canvas>
-  <div id="sidebarBackdrop" class="fixed inset-0 bg-black/70 z-30 hidden lg:hidden"></div>
   <div class="relative z-10 flex min-h-screen">
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/70 z-30 hidden lg:hidden"></div>
     <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-[#091117]/95 backdrop-blur-xl border-r border-slate-700/30 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
       <div class="flex items-center justify-between gap-2 p-4 border-b border-slate-700/30">
         <div class="flex items-center gap-2.5">
@@ -226,7 +226,7 @@
             <p class="text-[11px] text-slate-400">WoW: Forever · v4.0</p>
           </div>
         </div>
-        <button id="closeSidebar" class="lg:hidden p-1.5 rounded-lg border border-slate-700 text-slate-400 hover:text-white" aria-label="Cerrar menú">✕</button>
+        <button id="closeSidebar" type="button" class="lg:hidden p-2 rounded-lg border border-slate-700 text-slate-400 hover:text-white touch-manipulation" aria-label="Cerrar menú">✕</button>
       </div>
       <nav id="navLinks" class="flex-1 overflow-y-auto p-3 space-y-1 text-xs sm:text-sm">
         <a href="#parches" class="nav-item block px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 font-medium transition">1. Actualizaciones Blizzard</a>
@@ -244,13 +244,13 @@
       </nav>
       <div class="p-3 border-t border-slate-700/30 space-y-2">
         <div class="grid grid-cols-2 gap-2">
-          <button id="exportProgress" class="px-2.5 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-xs font-medium text-slate-200 hover:border-amber-400 transition">Exportar</button>
+          <button id="exportProgress" type="button" class="px-2.5 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-xs font-medium text-slate-200 hover:border-amber-400 transition">Exportar</button>
           <label class="px-2.5 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-xs font-medium text-slate-200 hover:border-amber-400 transition text-center cursor-pointer">
             Importar
             <input type="file" id="importProgress" accept=".json" class="hidden" />
           </label>
         </div>
-        <button id="openResetBtn" class="w-full px-2.5 py-1.5 rounded-lg bg-red-950/40 border border-red-500/30 text-[11px] font-semibold text-red-300 hover:bg-red-900/40 hover:border-red-400 transition">
+        <button id="openResetBtn" type="button" class="w-full px-2.5 py-1.5 rounded-lg bg-red-950/40 border border-red-500/30 text-[11px] font-semibold text-red-300 hover:bg-red-900/40 hover:border-red-400 transition">
           ↺ Reiniciar progreso guardado
         </button>
         <div class="text-[11px] text-center text-slate-400">
@@ -262,7 +262,7 @@
       <header class="sticky top-0 z-20 bg-[#060b0f]/92 backdrop-blur-xl border-b border-slate-700/30 px-4 py-3">
         <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 flex-1 min-w-[200px]">
-            <button id="openSidebar" class="lg:hidden p-2 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200" aria-label="Abrir menú">☰</button>
+            <button id="openSidebar" type="button" class="lg:hidden p-2.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 shrink-0 touch-manipulation" aria-label="Abrir menú" aria-expanded="false">☰</button>
             <div class="relative w-full max-w-sm">
               <input
                 type="search"
@@ -324,24 +324,24 @@
     <div class="glass-card rounded-2xl max-w-md w-full p-5 border border-slate-700 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="font-display text-base font-bold text-amber-300">Reiniciar datos guardados</h3>
-        <button id="closeResetModal" class="text-slate-400 hover:text-white text-sm px-2 py-1 rounded">✕</button>
+        <button id="closeResetModal" type="button" class="text-slate-400 hover:text-white text-sm px-2 py-1 rounded">✕</button>
       </div>
       <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
         Elige qué deseas restablecer en este navegador. Puedes hacer una copia con <strong>Exportar</strong> antes si quieres conservar tu progreso actual.
       </p>
       <div class="space-y-2">
-        <button id="resetChecksOnly" class="w-full px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs font-bold hover:bg-amber-500/25 transition text-left">
+        <button id="resetChecksOnly" type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs font-bold hover:bg-amber-500/25 transition text-left">
           ✓ Limpiar solo checkboxes (Pre-BiS, Tier 0.5, Bandas y Hoja 60)
         </button>
-        <button id="resetBuildsOnly" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/40 text-sky-200 text-xs font-bold hover:bg-sky-500/25 transition text-left">
+        <button id="resetBuildsOnly" type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/40 text-sky-200 text-xs font-bold hover:bg-sky-500/25 transition text-left">
           🌙 Restaurar todas las builds de talentos a las recomendadas
         </button>
-        <button id="resetEverything" class="w-full px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-xs font-bold hover:bg-red-500/25 transition text-left">
+        <button id="resetEverything" type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-xs font-bold hover:bg-red-500/25 transition text-left">
           ↺ Restablecer todo (Checkboxes + Builds personalizadas)
         </button>
       </div>
       <div class="flex justify-end pt-1">
-        <button id="cancelResetModal" class="px-3.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white transition">Cancelar</button>
+        <button id="cancelResetModal" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white transition">Cancelar</button>
       </div>
     </div>
   </div>
@@ -2266,8 +2266,8 @@
           <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-700/40">
             <h2 class="font-display text-xl sm:text-2xl font-bold accent-text">6. Rotación y Prioridades · ${specName}</h2>
             <div class="inline-flex gap-1 bg-slate-900/90 border border-slate-700/60 p-1 rounded-xl">
-              <button onclick="setRotTab('leveling')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${STATE.rotTab === 'leveling' ? 'accent-bg text-slate-950' : 'text-slate-400 hover:text-white'}">Durante el Leveo</button>
-              <button onclick="setRotTab('raid')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${STATE.rotTab === 'raid' ? 'accent-bg text-slate-950' : 'text-slate-400 hover:text-white'}">Nivel 60 / Raid</button>
+              <button type="button" onclick="setRotTab('leveling')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${STATE.rotTab === 'leveling' ? 'accent-bg text-slate-950' : 'text-slate-400 hover:text-white'}">Durante el Leveo</button>
+              <button type="button" onclick="setRotTab('raid')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${STATE.rotTab === 'raid' ? 'accent-bg text-slate-950' : 'text-slate-400 hover:text-white'}">Nivel 60 / Raid</button>
             </div>
           </div>
           <div class="glass-card rounded-2xl p-5 space-y-3">
@@ -2369,7 +2369,7 @@
       const visiblePins = DATA.raidMapPins.filter(p => matchFaction(p.faction));
       const activeRPin = visiblePins.find(p => p.id === STATE.activeRaidPin) || visiblePins[0];
       const attunes = DATA.attunements.filter(a => matchFaction(a.faction) && matchSearch(a));
-      if (STATE.search && !attunes.length) return '';
+      if (!activeRPin || (STATE.search && !attunes.length)) return '';
 
       const raidRoutes = [
         { from: 'stormwind', to: 'brm_raid', color: 'rgba(59, 130, 246, 0.7)' },
@@ -2401,7 +2401,7 @@
               <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${activeRPin.desc}</p>
               <div class="flex flex-wrap gap-1.5 pt-1">
                 ${visiblePins.map(p => `
-                  <button onclick="setRaidPin('${p.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+                  <button type="button" onclick="setRaidPin('${p.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
                     p.id === activeRPin.id ? 'accent-bg text-slate-950 border-transparent' : 'bg-slate-900/80 text-slate-300 border-slate-700 hover:border-slate-500'
                   }">${p.name.split(' (')[0]}</button>`).join('')}
               </div>
@@ -2528,17 +2528,20 @@
           </div>`
         : '';
 
-      document.getElementById('content').innerHTML = slotsHtml + emptyBanner;
+      const contentEl = document.getElementById('content');
+      if (contentEl) contentEl.innerHTML = slotsHtml + emptyBanner;
 
       const badge = document.getElementById('searchCountBadge');
       const clearBtn = document.getElementById('clearSearchBtn');
-      if (STATE.search) {
-        badge.textContent = `${visibleCount} sec.`;
-        badge.classList.remove('hidden');
-        clearBtn.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-        clearBtn.classList.add('hidden');
+      if (badge && clearBtn) {
+        if (STATE.search) {
+          badge.textContent = `${visibleCount} sec.`;
+          badge.classList.remove('hidden');
+          clearBtn.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+          clearBtn.classList.add('hidden');
+        }
       }
 
       if (window.$WowheadPower && typeof window.$WowheadPower.refreshLinks === 'function') {
@@ -2573,8 +2576,12 @@
 
     function initParticles() {
       const canvas = document.getElementById('particleCanvas');
+      if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let w, h, particles = [];
+      if (!ctx) return;
+      let w = 0;
+      let h = 0;
+      const particles = [];
 
       function resize() {
         w = canvas.width = window.innerWidth;
@@ -2649,120 +2656,171 @@
       });
 
       const factionSelect = document.getElementById('factionFilter');
-      factionSelect.value = STATE.faction;
-      factionSelect.addEventListener('change', e => {
-        STATE.faction = e.target.value;
-        localStorage.setItem('druid_v3_faction', STATE.faction);
-        renderAll();
-      });
+      if (factionSelect) {
+        factionSelect.value = STATE.faction;
+        factionSelect.addEventListener('change', e => {
+          STATE.faction = e.target.value;
+          localStorage.setItem('druid_v3_faction', STATE.faction);
+          renderAll();
+        });
+      }
 
-      document.getElementById('compactToggleBtn').addEventListener('click', () => {
-        STATE.compactMode = !STATE.compactMode;
-        localStorage.setItem('druid_v3_compact', String(STATE.compactMode));
-        applyCompactMode();
-        showToast(STATE.compactMode ? 'Modo Compacto activado (Segunda pantalla)' : 'Modo Completo restaurado');
-      });
+      const compactBtn = document.getElementById('compactToggleBtn');
+      if (compactBtn) {
+        compactBtn.addEventListener('click', () => {
+          STATE.compactMode = !STATE.compactMode;
+          localStorage.setItem('druid_v3_compact', String(STATE.compactMode));
+          applyCompactMode();
+          showToast(STATE.compactMode ? 'Modo Compacto activado (Segunda pantalla)' : 'Modo Completo restaurado');
+        });
+      }
 
       const searchEl = document.getElementById('globalSearch');
       const clearSearchBtn = document.getElementById('clearSearchBtn');
       let searchDebounce = null;
-      searchEl.addEventListener('input', e => {
-        clearTimeout(searchDebounce);
-        searchDebounce = setTimeout(() => {
-          STATE.search = e.target.value.trim().toLowerCase();
+      if (searchEl) {
+        searchEl.addEventListener('input', e => {
+          clearTimeout(searchDebounce);
+          searchDebounce = setTimeout(() => {
+            STATE.search = e.target.value.trim().toLowerCase();
+            renderAll();
+          }, 120);
+        });
+      }
+      if (clearSearchBtn && searchEl) {
+        clearSearchBtn.addEventListener('click', () => {
+          searchEl.value = '';
+          STATE.search = '';
           renderAll();
-        }, 120);
-      });
-      clearSearchBtn.addEventListener('click', () => {
-        searchEl.value = '';
-        STATE.search = '';
-        renderAll();
-        searchEl.focus();
-      });
+          searchEl.focus();
+        });
+      }
 
       const sidebar = document.getElementById('sidebar');
       const backdrop = document.getElementById('sidebarBackdrop');
+      const openSidebarBtn = document.getElementById('openSidebar');
+      const closeSidebarBtn = document.getElementById('closeSidebar');
       const toggleSidebar = open => {
+        if (!sidebar || !backdrop) return;
         sidebar.classList.toggle('-translate-x-full', !open);
         backdrop.classList.toggle('hidden', !open);
+        if (openSidebarBtn) openSidebarBtn.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('overflow-hidden', open && window.innerWidth < 1024);
       };
-      document.getElementById('openSidebar').addEventListener('click', () => toggleSidebar(true));
-      document.getElementById('closeSidebar').addEventListener('click', () => toggleSidebar(false));
-      backdrop.addEventListener('click', () => toggleSidebar(false));
+      if (openSidebarBtn) openSidebarBtn.addEventListener('click', () => toggleSidebar(true));
+      if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', () => toggleSidebar(false));
+      if (backdrop) backdrop.addEventListener('click', () => toggleSidebar(false));
       document.querySelectorAll('.nav-item').forEach(link => link.addEventListener('click', () => toggleSidebar(false)));
-
-      document.getElementById('exportProgress').addEventListener('click', () => {
-        const payload = {
-          version: '4.0',
-          progress: STATE.progress,
-          customBuilds: STATE.customBuilds
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'progreso-druida-wow-forever-v4.json';
-        a.click();
-        showToast('Progreso y builds exportados en JSON');
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024) toggleSidebar(false);
       });
 
-      document.getElementById('importProgress').addEventListener('change', e => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = ev => {
-          try {
-            const imported = JSON.parse(ev.target.result);
-            if (imported && typeof imported === 'object' && 'progress' in imported) {
-              STATE.progress = imported.progress || {};
-              if (imported.customBuilds) {
-                STATE.customBuilds = imported.customBuilds;
-                saveBuilds();
+      const exportBtn = document.getElementById('exportProgress');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', () => {
+          const payload = {
+            version: '4.0',
+            progress: STATE.progress,
+            customBuilds: STATE.customBuilds
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'progreso-druida-wow-forever-v4.json';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+          showToast('Progreso y builds exportados en JSON');
+        });
+      }
+
+      const importInput = document.getElementById('importProgress');
+      if (importInput) {
+        importInput.addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            try {
+              const imported = JSON.parse(ev.target.result);
+              if (imported && typeof imported === 'object' && 'progress' in imported) {
+                STATE.progress = imported.progress || {};
+                if (imported.customBuilds) {
+                  STATE.customBuilds = imported.customBuilds;
+                  saveBuilds();
+                }
+              } else {
+                STATE.progress = imported || {};
               }
-            } else {
-              STATE.progress = imported || {};
+              localStorage.setItem('druid_v3_progress', JSON.stringify(STATE.progress));
+              renderAll();
+              showToast('Progreso y builds importados correctamente');
+            } catch {
+              showToast('Error: archivo JSON inválido');
             }
-            localStorage.setItem('druid_v3_progress', JSON.stringify(STATE.progress));
-            renderAll();
-            showToast('Progreso y builds importados correctamente');
-          } catch {
-            showToast('Error: archivo JSON inválido');
-          }
-        };
-        reader.readAsText(file);
-      });
+          };
+          reader.readAsText(file);
+        });
+      }
 
       const resetModal = document.getElementById('resetModal');
-      const openModal = () => { resetModal.classList.remove('hidden'); resetModal.classList.add('flex'); };
-      const closeModal = () => { resetModal.classList.add('hidden'); resetModal.classList.remove('flex'); };
+      const openModal = () => {
+        if (!resetModal) return;
+        resetModal.classList.remove('hidden');
+        resetModal.classList.add('flex');
+      };
+      const closeModal = () => {
+        if (!resetModal) return;
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      };
 
-      document.getElementById('openResetBtn').addEventListener('click', openModal);
-      document.getElementById('closeResetModal').addEventListener('click', closeModal);
-      document.getElementById('cancelResetModal').addEventListener('click', closeModal);
-      resetModal.addEventListener('click', e => { if (e.target === resetModal) closeModal(); });
+      const openResetBtn = document.getElementById('openResetBtn');
+      const closeResetModal = document.getElementById('closeResetModal');
+      const cancelResetModal = document.getElementById('cancelResetModal');
+      if (openResetBtn) openResetBtn.addEventListener('click', openModal);
+      if (closeResetModal) closeResetModal.addEventListener('click', closeModal);
+      if (cancelResetModal) cancelResetModal.addEventListener('click', closeModal);
+      if (resetModal) resetModal.addEventListener('click', e => { if (e.target === resetModal) closeModal(); });
 
-      document.getElementById('resetChecksOnly').addEventListener('click', () => {
-        STATE.progress = {};
-        localStorage.removeItem('druid_v3_progress');
-        closeModal();
-        renderAll();
-        showToast('Checkboxes reiniciados');
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          toggleSidebar(false);
+          closeModal();
+        }
       });
-      document.getElementById('resetBuildsOnly').addEventListener('click', () => {
-        STATE.customBuilds = {};
-        localStorage.removeItem('druid_v3_builds');
-        closeModal();
-        refreshSection('talentos');
-        showToast('Builds restauradas a las recomendadas');
-      });
-      document.getElementById('resetEverything').addEventListener('click', () => {
-        STATE.progress = {};
-        STATE.customBuilds = {};
-        localStorage.removeItem('druid_v3_progress');
-        localStorage.removeItem('druid_v3_builds');
-        closeModal();
-        renderAll();
-        showToast('Todo el progreso ha sido restablecido');
-      });
+
+      const resetChecksOnly = document.getElementById('resetChecksOnly');
+      const resetBuildsOnly = document.getElementById('resetBuildsOnly');
+      const resetEverything = document.getElementById('resetEverything');
+      if (resetChecksOnly) {
+        resetChecksOnly.addEventListener('click', () => {
+          STATE.progress = {};
+          localStorage.removeItem('druid_v3_progress');
+          closeModal();
+          renderAll();
+          showToast('Checkboxes reiniciados');
+        });
+      }
+      if (resetBuildsOnly) {
+        resetBuildsOnly.addEventListener('click', () => {
+          STATE.customBuilds = {};
+          localStorage.removeItem('druid_v3_builds');
+          closeModal();
+          refreshSection('talentos');
+          showToast('Builds restauradas a las recomendadas');
+        });
+      }
+      if (resetEverything) {
+        resetEverything.addEventListener('click', () => {
+          STATE.progress = {};
+          STATE.customBuilds = {};
+          localStorage.removeItem('druid_v3_progress');
+          localStorage.removeItem('druid_v3_builds');
+          closeModal();
+          renderAll();
+          showToast('Todo el progreso ha sido restablecido');
+        });
+      }
     }
 
     window.toggleCheck = toggleCheck;
