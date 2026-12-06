@@ -1,6 +1,41 @@
 {
   "items": [
     {
+      "id": "rss-1796570737993-qn8f",
+      "date": "2026-12-03",
+      "title": "WoW: Forever Podcast Episode 9: Get Ready for Raiding",
+      "link": "https://www.wowhead.com/news=384064/wow-forever-podcast-episode-9-get-ready-for-raiding",
+      "summary": "The latest episode of the WoW: Forever podcast has been released, covering everything about raids!&lt;br&gt;&lt;br&gt;&lt;em&gt;&lt;b&gt;&lt;a href=\"https://www.wowhead.com/news=384064/wow-forever-podcast-episode-9-get-ready-for-raiding\"&gt;Continue reading »&lt;/a&gt;&lt;/b&gt;&lt;/em&gt;"
+    },
+    {
+      "id": "rss-1796570737993-q0vs",
+      "date": "2026-12-03",
+      "title": "Blizzard Confirms Reputation Locked Bosses in New WoW: Forever Raid",
+      "link": "https://www.wowhead.com/news=384066/blizzard-confirms-reputation-locked-bosses-in-new-wow-forever-raid",
+      "summary": "Lead Encounter Designer Michael Nuthals has confirmed that it will probably take more than a week to unlock the door to the final raid bosses in the Barrow Deeps raid.&lt;br&gt;&lt;br&gt;&lt;em&gt;&lt;b&gt;&lt;a href=\"https://www.wowhead.com/news=384066/blizzard-confirms-reputation-locked-bosses-in-new-wow-forever-raid"
+    },
+    {
+      "id": "rss-1796570737993-s4vt",
+      "date": "2026-12-03",
+      "title": "New Pirate-Themed 10-Player Raid Teased in Forever Podcast",
+      "link": "https://www.wowhead.com/news=384074/new-pirate-themed-10-player-raid-teased-in-forever-podcast",
+      "summary": "In the latest WoW: Forever Podcast, developers have teased a new 10 Player Pirate-themed raid coming in the future!&lt;br&gt;&lt;br&gt;&lt;em&gt;&lt;b&gt;&lt;a href=\"https://www.wowhead.com/news=384074/new-pirate-themed-10-player-raid-teased-in-forever-podcast\"&gt;Continue reading »&lt;/a&gt;&lt;/b&gt;&lt;/em&gt;"
+    },
+    {
+      "id": "rss-1796570737993-j75n",
+      "date": "2026-12-04",
+      "title": "Burrow Into Blackmaw Hold: New Dungeon in WoW: Forever",
+      "link": "https://www.wowhead.com/news=384056/burrow-into-blackmaw-hold-new-dungeon-in-wow-forever",
+      "summary": "Blackmaw Hold is a new dungeon that challenges players in the Level 55-60 bracket in WoW: Forever - take a look at the quests and rewards you'll find inside!&lt;br&gt;&lt;br&gt;&lt;em&gt;&lt;b&gt;&lt;a href=\"https://www.wowhead.com/news=384056/burrow-into-blackmaw-hold-new-dungeon-in-wow-forever\"&gt;Continue reading »&"
+    },
+    {
+      "id": "rss-1796570737993-sdd9",
+      "date": "2026-12-05",
+      "title": "Discover the Shapers' Terrace: New Dungeon in WoW: Forever",
+      "link": "https://www.wowhead.com/news=384058/discover-the-shapers-terrace-new-dungeon-in-wow-forever",
+      "summary": "The Shapers' Terrace is a new dungeon that challenges players in the Level 57-60 bracket in WoW: Forever - take a look at the quests and rewards you'll find inside!&lt;br&gt;&lt;br&gt;&lt;em&gt;&lt;b&gt;&lt;a href=\"https://www.wowhead.com/news=384058/discover-the-shapers-terrace-new-dungeon-in-wow-forever\"&gt;Continue "
+    },
+    {
       "id": "rss-1796484192452-wbxk",
       "date": "2026-12-04",
       "title": "Patch 12.2 PTR, Talebound &amp; WoW: Forever Podcast - WoW Weekly Recap",
@@ -139,27 +174,6 @@
       "title": "Forever Alone: Self-Found and Under-Leveled in Forever",
       "link": "https://www.wowhead.com/news=384018/forever-alone-self-found-and-under-leveled-in-forever",
       "summary": "Forever Alone, Self-Found and Under-Levelled, Bonniesdad plays World of Warcraft: Forever the hardest way possible.&lt;br&gt;&lt;br&gt;&lt;em&gt;&lt;b&gt;&lt;a href=\"https://www.wowhead.com/news=384018/forever-alone-self-found-and-under-leveled-in-forever\"&gt;Continue reading »&lt;/a&gt;&lt;/b&gt;&lt;/em&gt;"
-    },
-    {
-      "id": "init-forever-druid-1",
-      "date": "2026-11-26",
-      "title": "Build 1.60.1.71139 · Renovación de talentos de Equilibrio",
-      "link": "https://worldofwarcraft.blizzard.com/es-es/forever",
-      "summary": "Starlight Wrath reduce Cólera y Fuego estelar; Moon and Stars (2 rangos), Dreamstate en fila 6, Eclipse +20% crítico de Cólera y +10% daño en Forma de lechúcico lunar."
-    },
-    {
-      "id": "init-forever-druid-2",
-      "date": "2026-11-10",
-      "title": "Correcciones en vivo: Recuperación y Arreglo rápido",
-      "link": "https://foreverwow.es/talentos-druida.html",
-      "summary": "Arreglo rápido ya no consume el Rejuvenecimiento/Recrecimiento activo y Rapidez de la Naturaleza hace instantáneo Crecimiento salvaje."
-    },
-    {
-      "id": "init-forever-druid-3",
-      "date": "2026-11-04",
-      "title": "¡Lanzamiento oficial de World of Warcraft: Forever!",
-      "link": "https://worldofwarcraft.blizzard.com/es-es/forever",
-      "summary": "Disponible con los célicos (Isla de Zephras), Clarofluvial, Monte Hyjal y el rediseño completo de clases y especializaciones."
     }
   ]
 }
